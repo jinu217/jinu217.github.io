@@ -13,10 +13,12 @@ period: "2025.08–11"
 image: "/images/projects/tishoo.png"
 thumbnail: "/images/projects/tishoo.png"
 cover: "/images/projects/tishoo.png"
+cover_width: 899
+cover_height: 590
 cover_alt: "Tishoo의 홈, 모집 중인 프로젝트 목록과 마이페이지 화면"
 thumbnail_alt: "Tishoo 프로젝트 모집과 프로필 화면"
 label: "담당 구현"
-role: "7인 팀 · 개발 1인"
+role: "7인 팀 · 개발자 1명"
 technologies: [PHP, JavaScript, MySQL, MariaDB]
 code: "https://github.com/jinu217/sideproject/tree/dev"
 demo: ""

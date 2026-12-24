@@ -185,11 +185,11 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; text-de
   .nav-toggle { display: inline-flex; }
   .site-nav {
     display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%;
-    max-height: 0; opacity: 0; overflow: hidden; padding: 0; margin: 0;
+    max-height: 0; opacity: 0; visibility: hidden; overflow: hidden; padding: 0; margin: 0;
     transform: translateY(-6px);
-    transition: max-height .3s ease, opacity .2s ease, transform .25s ease, padding .3s ease;
+    transition: max-height .3s ease, opacity .2s ease, transform .25s ease, padding .3s ease, visibility 0s .2s;
   }
-  .site-nav.is-open { max-height: 420px; opacity: 1; padding: 10px 0 6px; transform: translateY(0); transition-timing-function: ease-out; }
+  .site-nav.is-open { max-height: 420px; opacity: 1; visibility: visible; padding: 10px 0 6px; transform: translateY(0); transition-timing-function: ease-out; transition-delay: 0s; }
   .nav-links { justify-content: center; gap: 8px 18px; }
   .nav-utility { justify-content: center; }
   .page-content { padding: 30px 0; }

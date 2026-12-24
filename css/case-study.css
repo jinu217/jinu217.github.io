@@ -4,17 +4,25 @@
 
 .case-study-header {
   max-width: 720px;
-  margin: 0 auto 38px;
-  padding-bottom: 8px;
+  margin: 0 auto 32px;
 }
 
 .case-study-header .post-date {
-  margin-bottom: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.case-study-header .post-date span + span {
+  padding-left: 14px;
+  border-left: 1px solid var(--border);
 }
 
 .case-study-cover {
-  margin: 0 0 26px;
-  padding: 18px;
+  margin: 22px 0 0;
+  padding: 14px;
   border-radius: 8px;
   background: var(--thumb-bg);
   overflow: hidden;
@@ -24,7 +32,7 @@
   display: block;
   width: 100%;
   max-width: 100%;
-  max-height: 420px;
+  max-height: 340px;
   height: auto;
   margin: 0 auto;
   border-radius: 4px;
@@ -50,7 +58,7 @@
 
 .case-study-header .item-tags {
   margin: 0 0 16px;
-  font: 12px/1.6 var(--mono);
+  font: 13px/1.6 var(--mono);
 }
 
 .case-study-actions {
@@ -63,6 +71,7 @@
 .case-sections {
   display: flex;
   flex-wrap: wrap;
+  scroll-margin-top: 16px;
   gap: 0 20px;
   margin-top: 18px;
   padding-top: 10px;
@@ -71,8 +80,21 @@
   font-weight: 600;
 }
 
-.case-sections a { padding-block: 6px; }
+.case-sections a { padding-block: 8px; }
 .case-sections a span { margin-left: 3px; }
+.case-sections:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.article-content .case-back {
+  text-align: right;
+  margin-top: 18px;
+}
+.article-content .case-back a {
+  display: inline-block;
+  padding: 6px 0;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.article-content .case-back a:hover { text-decoration: underline; }
 
 .commit-record {
   max-width: 720px;
@@ -85,10 +107,16 @@
 .commit-record > span { display: block; color: var(--muted); }
 .commit-ai::before { content: "· "; }
 @media (max-width: 480px) {
-  .case-sections:has(a:nth-child(4)) {
+  .case-sections:has(a:nth-child(4):last-child) {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
   }
+  .case-sections:has(a:nth-child(5)) {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .case-study-header .post-date { gap: 3px 8px; font-size: 13px; }
+  .case-study-header .post-date span + span { padding-left: 8px; }
   .commit-ai { display: block; }
   .commit-ai::before { content: none; }
 }
@@ -144,6 +172,16 @@
   margin: 52px 0 14px;
   font-size: 26px;
   line-height: 1.25;
+}
+.case-study-page .article-content > h2:first-child,
+.case-study-page .article-content .case-back + h2 { margin-top: 24px; }
+.case-study-page .article-content figure { margin: 24px 0; }
+.case-study-page .article-content figure img { margin: 0; }
+.case-study-page .article-content figcaption {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin-top: 9px;
 }
 
 .case-study-page .article-content h3 {
@@ -239,12 +277,12 @@
   .case-study-page .article-content :is(th, td) { padding: 9px 5px; }
 
   .case-study-cover {
-    padding: 12px;
-    margin-bottom: 22px;
+    padding: 10px;
+    margin-top: 16px;
   }
 
   .case-study-page .project-hero {
-    max-height: 320px;
+    max-height: 260px;
   }
 
   .case-study-page .page-title {
@@ -258,6 +296,9 @@
   .case-study-actions {
     gap: 8px;
   }
+  .case-study-page .project-return a { padding-block: 7px; }
+  .case-study-page .project-return { gap: 2px 12px; }
+  .case-study-page .project-return a:last-child { margin-left: auto; }
 
   .case-study-button {
     padding: 9px 12px;

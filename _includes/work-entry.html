@@ -3,16 +3,19 @@
 {% assign entry_image = include.item.thumbnail | default: include.item.image | default: include.item.cover %}
 <article class="item project-item project-{{ include.item.slug }}{% unless entry_image and entry_image != '' %} item-no-image{% endunless %}">
   {% if entry_image and entry_image != '' %}
-  <a href="{{ include.item.url | relative_url }}"><img class="item-thumb" src="{{ entry_image | relative_url }}" loading="lazy" alt="{{ include.item.thumbnail_alt | default: include.item.title }}"></a>
+  <a href="{{ include.item.url | relative_url }}"><img class="item-thumb" src="{{ entry_image | relative_url }}" width="480" height="270" {% unless include.item.order == 1 %}loading="lazy" {% endunless %}alt="{{ include.item.thumbnail_alt | default: include.item.title }}"></a>
   {% endif %}
   <div>
-    <div class="item-heading"><a class="item-title" href="{{ include.item.url | relative_url }}">{{ include.item.title }} ↗</a><span>{{ include.item.period }}</span></div>
+    <div class="item-heading">
+      <h2><a class="item-title" href="{{ include.item.url | relative_url }}">{{ include.item.title }} <span aria-hidden="true">→</span></a></h2>
+      <span>{{ include.item.period }}</span>
+    </div>
     <p class="item-desc">{{ include.item.excerpt | strip_html | strip_newlines }}</p>
     <p class="item-role">{{ include.item.role }} <span>{{ include.item.technologies | join: ' · ' }}</span></p>
     <div class="item-links">
-      {% if include.item.code and include.item.code != '' %}<a href="{{ include.item.code }}" target="_blank" rel="noopener">{{ t.work.code_label }}</a>{% endif %}
-      {% if include.item.demo and include.item.demo != '' %}<a href="{{ include.item.demo }}">{{ t.work.demo_label }}</a>{% endif %}
       {% include pdf-links.html project=include.item %}
+      {% if include.item.code and include.item.code != '' %}<a href="{{ include.item.code }}" target="_blank" rel="noopener">{{ t.work.code_label }}</a>{% endif %}
+      {% if include.item.demo and include.item.demo != '' %}<a href="{{ include.item.demo }}" target="_blank" rel="noopener">{{ t.work.demo_label }}</a>{% endif %}
     </div>
   </div>
 </article>

@@ -13,6 +13,8 @@ period: "2026.08 · 24시간"
 image: "/images/projects/wheel-of-fortune.png"
 thumbnail: "/images/projects/wheel-of-fortune.png"
 cover: "/images/projects/wheel-of-fortune.png"
+cover_width: 862
+cover_height: 539
 cover_alt: "전투, 상점, 랜덤 이벤트 노드가 연결된 턴제 로그라이크의 경로 선택 화면"
 thumbnail_alt: "Wheel of Fortune의 이벤트 맵"
 label: "담당 구현"
@@ -21,7 +23,7 @@ technologies: [Unity, "C#", Windows]
 code: "https://github.com/jinu217/Wheel-of-Fortune/tree/dev"
 demo: ""
 excerpt: "24시간 게임잼에서 턴제 로그라이크를 만들었습니다. 한 판을 끝까지 플레이할 수 있도록 경로 선택과 전투, 보상, 맵 복귀를 먼저 연결했습니다."
-resume_line: "Unity·C# / 게임잼 메인 프로그래머, 이벤트 맵과 룰렛, 전투와 보상"
+resume_line: "Unity·C# / 24시간 게임잼에서 이벤트 맵과 룰렛, 전투와 보상 구현"
 pdf_start: 26
 pdf_end: 26
 appendix_start: 47

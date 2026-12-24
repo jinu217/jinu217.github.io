@@ -25,6 +25,8 @@ period: "2025.10–2026.09"
 image: "/images/projects/chainsaw-growth-title.jpg"
 thumbnail: "/images/projects/chainsaw-growth-title.jpg"
 cover: "/images/projects/chainsaw-growth-title.jpg"
+cover_width: 406
+cover_height: 850
 cover_alt: "전기톱 키우기 타이틀과 시작 버튼"
 thumbnail_alt: "전기톱 키우기 타이틀과 시작 버튼"
 label: "역할"
@@ -33,13 +35,13 @@ technologies: [Unity, "C#", WebGL, 앱인토스]
 code: "https://github.com/jinu217/app-in-toss/tree/game"
 demo: ""
 excerpt: "전기톱으로 나무를 베고 장비를 강화하는 토스 미니게임입니다. 공격과 과열, 보스 구간, 휴대폰 진동을 구현하고 출시 후에는 장비 강화 수치를 조정했습니다."
-featured_summary: "버튼을 짧게 끊어 눌러도 열이 쌓이도록 기획자와 함께 발열량과 냉각 속도를 조정했습니다. 출시 후에는 전기톱의 기본 과열 한계에 비례해 강화 보너스가 늘어나도록 바꿨습니다."
+featured_summary: "버튼을 짧게 끊어 눌러도 열이 쌓이도록 기획자와 함께 발열량과 냉각 속도를 조정했습니다. 출시 후에는 과열 한계가 높은 전기톱일수록 강화 보너스도 커지도록 바꿨습니다."
 resume_line: "토스 미니게임 출시·운영 / 전기톱 조작, 과열과 장비 강화, 앱인토스 진동 연동"
 ---
 
 ## 출시와 운영
 
-![전기톱 키우기의 시작, 벌목, 과열 상태]({{ '/images/projects/chainsaw-growth.png' | relative_url }})
+<img src="{{ '/images/projects/chainsaw-growth.png' | relative_url }}" alt="전기톱 키우기의 시작, 벌목, 과열 상태" width="925" height="604" loading="lazy" decoding="async">
 
 기획자 1명, 프로그래머 4명, 디자이너 2명이 함께 만든 게임을 앱인토스 공모전에 출품한 뒤 토스 미니게임으로 출시했습니다. 저는 전기톱의 이동과 반동, 나무·바위·몬스터를 구현하고 WebGL 빌드와 앱인토스 연동에도 참여했습니다.
 
@@ -54,16 +56,18 @@ resume_line: "토스 미니게임 출시·운영 / 전기톱 조작, 과열과 �
 
 손을 떼는 순간부터 전기톱이 식었고, 식는 속도는 열이 쌓이는 속도의 세 배였습니다. AI로 연타가 유리해지는 입력 간격을 계산한 뒤 그 간격으로 직접 눌러 보며 공격이 이어지는지 확인했습니다. 기획자와 상의해 공격 간격은 그대로 두고 발열량과 냉각 규칙을 바꿨습니다.
 
-- **발열:** 출시 빌드에서는 버튼을 누른 시간이 0.2초 이하면 기본 발열량에 10을 곱한 뒤 1을 더합니다.
-- **냉각:** 손을 뗀 뒤 0.2초 동안은 열이 식지 않습니다. 그다음부터는 짧게 눌렀을 때 초당 6, 길게 눌렀을 때 초당 11씩 열이 줄어듭니다.
+- **발열** — 출시 빌드에서는 버튼을 누른 시간이 0.2초 이하면 기본 발열량에 10을 곱한 뒤 1을 더합니다.
+- **냉각** — 손을 뗀 뒤 0.2초 동안은 열이 식지 않습니다. 그다음부터는 짧게 눌렀을 때 초당 6, 길게 눌렀을 때 초당 11씩 열이 줄어듭니다.
 
-강화하지 않은 전기톱이 완전히 식은 상태에서 버튼을 **0.1초** 누르면 다음과 같이 열이 쌓입니다.
+강화 전 전기톱의 기본 발열량은 **초당 3.1**입니다. 완전히 식은 상태에서 버튼을 **0.1초** 누르면 보정 전 발열량은 0.31입니다. 짧은 입력에 해당하므로 여기에 10을 곱하고 1을 더해 열이 4.1만큼 쌓입니다.
 
 **3.1 × 0.1 × 10 + 1 = 4.1**
 
 10월 28일 버전과 출시 빌드 모두 한 번에 쌓이는 열은 4.1이었습니다. 과열 한계가 20에서 10으로 낮아지면서 한 번의 입력으로 채우는 비율은 **20.5%에서 41%**로 두 배가 됐습니다.
 
 [수정 전 발열과 냉각](https://github.com/jinu217/app-in-toss/blob/e9e548631bf497d7ac0322c829653008f28af6d9/private/unity-project/Assets/Scripts/ChainSaw_Move.cs#L234-L250) · [10월 28일 조정](https://github.com/jinu217/app-in-toss/commit/363a09da1b28d8dfa3b1567ec63d3dd03fc7825a) · [출시 빌드의 씬 설정](https://github.com/jinu217/app-in-toss/blob/092fb8a831b4d0c242e8dbab3c3706f015f1b316/private/unity-project/Assets/Scenes/Game.unity#L4355-L4365) · [발열 보정과 냉각 코드](https://github.com/jinu217/app-in-toss/blob/092fb8a831b4d0c242e8dbab3c3706f015f1b316/private/unity-project/Assets/Scripts/ChainSaw_Move.cs#L282-L315)
+
+<div class="case-back"><a href="#case-index">사례 목차로 ↑</a></div>
 
 ## 연속으로 나무를 벨 때 빠지던 진동
 {: #haptics }

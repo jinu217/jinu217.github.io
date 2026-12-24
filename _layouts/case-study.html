@@ -11,15 +11,10 @@ layout: site
 {% assign cover_image = page.cover | default: page.image %}
 <article class="content-page case-study-page project-{{ page.slug }}">
   <header class="case-study-header">
-    <p class="post-date">{{ page.period }} &nbsp; / &nbsp; {{ page.role }}</p>
-    {% if cover_image and cover_image != '' and page.show_cover != false %}
-      <figure class="case-study-cover">
-        <img class="project-hero" src="{{ cover_image | relative_url }}" alt="{{ page.cover_alt | default: page.title }}">
-      </figure>
-    {% endif %}
     <h1 class="page-title">{{ page.title }}</h1>
+    <p class="post-date"><span>{{ page.period }}</span> <span>{{ page.role }}</span></p>
     {% if page.excerpt %}<p class="page-intro">{{ page.excerpt }}</p>{% endif %}
-    {% if page.technologies %}<p class="item-tags">{{ page.technologies | join: ', ' }}</p>{% endif %}
+    {% if page.technologies %}<p class="item-tags">{{ page.technologies | join: ' · ' }}</p>{% endif %}
     {% if has_code != '' or has_demo != '' or has_paper != '' or page.pdf_start %}
       <div class="case-study-actions">
         {% include pdf-links.html project=page %}
@@ -29,11 +24,16 @@ layout: site
       </div>
     {% endif %}
     {% if page.case_sections %}
-    <nav class="case-sections" aria-label="주요 개발 사례">
+    <nav class="case-sections" id="case-index" aria-label="사례 목차" tabindex="-1">
       {% for section in page.case_sections %}
       <a href="#{{ section.id }}">{{ section.label }} <span aria-hidden="true">↓</span></a>
       {% endfor %}
     </nav>
+    {% endif %}
+    {% if cover_image and cover_image != '' and page.show_cover != false %}
+      <figure class="case-study-cover">
+        <img class="project-hero" src="{{ cover_image | relative_url }}" alt="{{ page.cover_alt | default: page.title | escape }}"{% if page.cover_width and page.cover_height %} width="{{ page.cover_width }}" height="{{ page.cover_height }}"{% endif %}>
+      </figure>
     {% endif %}
   </header>
   <div class="article-content">{{ content }}</div>
@@ -47,7 +47,8 @@ layout: site
   {% endif %}
   <nav class="project-return" aria-label="프로젝트 탐색">
     <a href="{{ '/work/' | relative_url }}">← 전체 프로젝트</a>
-    <a href="{{ site.author.cv | relative_url }}#page=32" target="_blank" rel="noopener">기술 부록 목차 ↗</a>
+    {% if page.case_sections %}<a href="#case-index">사례 목차로 ↑</a>{% endif %}
+    <a href="{{ site.author.cv | relative_url }}#page=32" target="_blank" rel="noopener">기술 부록 목차 · PDF 32쪽 ↗</a>
   </nav>
   {% include comments.html %}
 </article>

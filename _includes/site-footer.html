@@ -5,7 +5,13 @@
     {% if site.author.name and site.author.name != '' %}<h2 class="footer-heading">{{ site.author.name }}</h2>{% endif %}
     <div class="footer-columns">
       <ul>{% if site.author.email and site.author.email != '' %}<li><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></li>{% endif %}<li>{{ t.footer.copyright_symbol }} {{ 'now' | date: '%Y' }}</li></ul>
-      <ul class="footer-links">{% if site.author.github and site.author.github != '' %}<li><a href="{{ site.author.github }}">{{ t.footer.github }}</a></li>{% endif %}{% if site.author.linkedin and site.author.linkedin != '' %}<li><a href="{{ site.author.linkedin }}">{{ t.footer.linkedin }}</a></li>{% endif %}{% if site.author.scholar and site.author.scholar != '' %}<li><a href="{{ site.author.scholar }}">{{ t.footer.scholar }}</a></li>{% endif %}{% if site.author.orcid and site.author.orcid != '' %}<li><a href="{{ site.author.orcid }}">{{ t.footer.orcid }}</a></li>{% endif %}{% if site.author.cv and site.author.cv != '' %}<li><a class="footer-cv" href="{{ site.author.cv | relative_url }}">{{ t.navigation.cv }}</a></li>{% endif %}</ul>
+      <ul class="footer-links">
+        {% if site.author.github and site.author.github != '' %}<li><a href="{{ site.author.github }}" target="_blank" rel="noopener">{{ t.footer.github }} <span aria-hidden="true">↗</span></a></li>{% endif %}
+        {% if site.author.linkedin and site.author.linkedin != '' %}<li><a href="{{ site.author.linkedin }}" target="_blank" rel="noopener">{{ t.footer.linkedin }} <span aria-hidden="true">↗</span></a></li>{% endif %}
+        {% if site.author.scholar and site.author.scholar != '' %}<li><a href="{{ site.author.scholar }}" target="_blank" rel="noopener">{{ t.footer.scholar }} <span aria-hidden="true">↗</span></a></li>{% endif %}
+        {% if site.author.orcid and site.author.orcid != '' %}<li><a href="{{ site.author.orcid }}" target="_blank" rel="noopener">{{ t.footer.orcid }} <span aria-hidden="true">↗</span></a></li>{% endif %}
+        {% if site.author.cv and site.author.cv != '' %}<li><a class="footer-cv" href="{{ site.author.cv | relative_url }}" target="_blank" rel="noopener">{{ t.navigation.cv }} <span aria-hidden="true">↗</span></a></li>{% endif %}
+      </ul>
     </div>
   </div>
 </footer>

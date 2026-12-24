@@ -37,7 +37,7 @@
         <img src="{{ project.thumbnail | relative_url }}" alt="{{ project.thumbnail_alt }}" width="480" height="270">
         <div class="featured-copy">
           <p class="featured-kicker">{{ project.featured_type }}</p>
-          <h3>{{ project.title }} <span aria-hidden="true">↗</span></h3>
+          <h3>{{ project.title }} <span aria-hidden="true">→</span></h3>
         </div>
       </a>
       <p class="featured-summary">{{ project.featured_summary }}</p>
@@ -48,31 +48,35 @@
 </section>
 
 <section aria-labelledby="verification-title" class="resume-section">
-  <div class="section-heading"><h2 id="verification-title">구현과 협업 사례</h2><a href="{{ pdf }}#page=4" target="_blank" rel="noopener">검증과 협업 사례 보기 · PDF 4쪽 ↗</a></div>
+  <div class="section-heading"><h2 id="verification-title">구현과 협업 사례</h2><a href="{{ pdf }}#page=4" target="_blank" rel="noopener">검증과 협업 사례 3건 · PDF 4쪽 ↗</a></div>
   <div class="proof-list">
     <a href="{{ '/projects/maplelikeclient/' | relative_url }}#jump-input">
-      <strong>MapleLikeClient</strong><p>C++로 게임 루프를 만들면서 점프 입력을 보정했습니다. 착지 직전에 점프 키를 누르면 입력을 잠시 저장해 뒀다가 발이 땅에 닿는 순간 점프합니다.</p><span aria-hidden="true">↗</span>
+      <div><strong>착지 직전의 점프 입력</strong><small>MapleLikeClient</small></div>
+      <p>착지 직전에 누른 점프 키를 잠시 기억해 뒀다가 발이 땅에 닿는 순간 점프하도록 했습니다.</p><span aria-hidden="true">→</span>
     </a>
     <a href="{{ '/projects/project-alpha/' | relative_url }}#giraffe">
-      <strong>Project Alpha</strong><p>사냥꾼이 걸음걸이만 보고 플레이어를 구별하기 어렵도록 AI 기린에도 같은 이동 규칙을 적용했습니다. 방향을 바꿀 때는 시선부터 돌립니다.</p><span aria-hidden="true">↗</span>
+      <div><strong>AI 기린의 걸음걸이</strong><small>Project Alpha</small></div>
+      <p>사냥꾼이 걸음걸이만 보고 플레이어를 알아채기 어렵도록 AI 기린도 같은 이동 규칙을 따르게 했습니다. 방향을 바꿀 때는 시선부터 돌립니다.</p><span aria-hidden="true">→</span>
     </a>
     <a href="{{ '/projects/chainsaw-growth/' | relative_url }}#haptics">
-      <strong>전기톱 키우기</strong><p>토스 앱에서 나무를 연달아 베면 가끔 진동이 빠졌습니다. 밀린 진동 요청을 모아 최소 120ms 간격으로 하나씩 재생하자 누락이 줄었습니다.</p><span aria-hidden="true">↗</span>
+      <div><strong>연속 벌목 중 진동 누락</strong><small>전기톱 키우기</small></div>
+      <p>토스 앱에서 나무를 연달아 벨 때 가끔 진동이 빠졌습니다. 진동 요청을 순서대로 모아 최소 120ms 간격으로 하나씩 재생하자 누락이 줄었습니다.</p><span aria-hidden="true">→</span>
     </a>
     <a href="{{ '/projects/indie-go/' | relative_url }}#team-mode">
-      <strong>윷 아레나</strong><p>로비와 경기 화면을 동시에 개발하려고 팀전 설정을 주고받는 방법부터 정했습니다. 제가 설정값을 읽는 예시를 공유하고, 경기 담당자가 팀별 승리 규칙을 구현했습니다.</p><span aria-hidden="true">↗</span>
+      <div><strong>팀전 설정 공유</strong><small>윷 아레나</small></div>
+      <p>로비에서 고른 팀전 설정을 경기 화면에서 읽는 방법을 예시와 함께 공유했습니다. 경기 담당자는 이 값을 받아 팀별 승리 규칙을 구현했습니다.</p><span aria-hidden="true">→</span>
     </a>
   </div>
 </section>
 
 <section aria-labelledby="history-title" class="resume-section">
-  <div class="section-heading"><h2 id="history-title">프로젝트 이력</h2><a href="{{ pdf }}#page=32" target="_blank" rel="noopener">기술 부록과 커밋 기록 ↗</a></div>
+  <div class="section-heading"><h2 id="history-title">프로젝트별 담당 업무</h2><a href="{{ pdf }}#page=32" target="_blank" rel="noopener">기술 부록과 커밋 기록 · PDF 32쪽 ↗</a></div>
   <div class="resume-history">
     {% for project in projects %}
     <a class="history-row" href="{{ project.url | relative_url }}">
       <span class="history-date">{{ project.period }}</span>
       <span class="history-project"><b>{{ project.title }}</b><small>{{ project.resume_line }}</small></span>
-      <span class="history-role">{{ project.role }}</span><span class="history-arrow" aria-hidden="true">↗</span>
+      <span class="history-role">{{ project.role }}</span><span class="history-arrow" aria-hidden="true">→</span>
     </a>
     {% endfor %}
   </div>
@@ -80,7 +84,7 @@
 
 <section aria-labelledby="ai-title" class="resume-section">
   <div class="section-heading"><h2 id="ai-title">AI와 일하는 방식</h2><a href="{{ '/about/' | relative_url }}#ai-workflow">AI 활용 경험 보기 →</a></div>
-  <p class="section-deck">제가 기능을 설계하고 완료 기준을 정한 뒤 Claude Code와 Codex에 구현과 코드 검토를 나눠 맡깁니다. 변경 내역은 제가 직접 검토하고, 기능을 연결한 다음 플레이하며 결과를 확인합니다. 이미지 제작과 수정에는 Gemini를 씁니다.</p>
+  <p class="section-deck">제가 기능을 설계하고 완료 기준을 정합니다. 한 도구에 구현을 맡기고 다른 도구로 코드를 검토한 뒤, 변경 내역을 직접 살펴봅니다. 기능을 연결한 다음에는 플레이하면서 의도한 대로 동작하는지 확인합니다.</p>
 </section>
 
 <section aria-labelledby="education-title" class="resume-section">

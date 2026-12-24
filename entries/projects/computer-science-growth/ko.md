@@ -13,6 +13,8 @@ period: "2025.08–11"
 image: "/images/projects/computer-science-growth.png"
 thumbnail: "/images/projects/computer-science-growth.png"
 cover: "/images/projects/computer-science-growth.png"
+cover_width: 597
+cover_height: 614
 cover_alt: "컴공과 키우기의 타이틀과 게임 시작 전 이야기를 보여 주는 화면"
 thumbnail_alt: "컴공과 키우기 타이틀과 도입부"
 label: "담당 구현"
@@ -26,7 +28,9 @@ pdf_start: 27
 pdf_end: 28
 ---
 
-교내 게임 개발 동아리에서 기획자 1명, 개발자 4명, 디자이너 2명이 팀을 꾸렸습니다. 저는 PM 겸 프로그래머로 일정과 역할을 조율했습니다. 팀은 2025년 8월부터 11월까지 게임을 개발했고, 학교 축제에서 시연한 뒤 2026년 2월까지 피드백을 반영했습니다.
+교내 게임 개발 동아리에서 기획자 1명, 개발자 4명, 디자이너 2명이 팀을 꾸렸습니다. 저는 PM 겸 프로그래머로 일정과 역할을 조율했습니다. 전체 PR 20건 중 [보스 개발](https://github.com/jinu217/MiniGame_2025_2/pull/18)을 포함해 17건을 제가 올렸고, 그중 16건이 병합됐습니다.
+
+팀은 2025년 8월부터 11월까지 게임을 개발했고, 학교 축제에서 시연한 뒤 2026년 2월까지 피드백을 반영했습니다.
 
 ## 플레이어 방향을 중심으로 펼치는 부채꼴 탄막
 
@@ -49,5 +53,3 @@ pdf_end: 28
 ## 학교 축제 시연 이후의 조정
 
 기획 담당자의 의견에 따라 팀은 스테이지 제한 시간을 두 차례 줄였습니다. 처음에는 140초였고, [2026년 1월 19일에는 90초](https://github.com/jinu217/MiniGame_2025_2/commit/5e7d77ce36a0e45a116e81079c65e090505d7106), [2월 2일에는 75초](https://github.com/jinu217/MiniGame_2025_2/blob/a0755cedc25c4c5e54d995f787c94400350d1486/Assets/Scripts/UI/TimerTest.cs#L10)로 조정했습니다. 보스의 체력과 탄 한 발의 피해량도 낮췄습니다.
-
-전체 PR 20건 중 [보스 개발](https://github.com/jinu217/MiniGame_2025_2/pull/18)을 포함해 17건을 제가 올렸고, 그중 16건이 병합됐습니다.

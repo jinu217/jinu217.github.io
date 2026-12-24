@@ -26,6 +26,8 @@ period: "2025.12–2026.11"
 image: "/images/projects/knight-only-title.jpg"
 thumbnail: "/images/projects/knight-only-title.jpg"
 cover: "/images/projects/knight-only-title.jpg"
+cover_width: 1920
+cover_height: 1080
 cover_alt: "Knight Only 타이틀 화면"
 thumbnail_alt: "Knight Only 타이틀 화면"
 label: "역할"
@@ -34,7 +36,7 @@ technologies: [Unity, "C#", Input System]
 code: "https://github.com/jinu217/KO/tree/develop"
 demo: ""
 excerpt: "졸업작품으로 만든 2D 액션 로그라이크입니다. 플레이어 전투와 일반 적 AI, 보스 10종의 초기 동작을 구현하고 씬 전환과 저장·복구를 맡았습니다."
-featured_summary: "플레이어의 이동과 전투, 장비 교체를 맡았습니다. 무기를 휘둘러 같은 적의 충돌체 여러 개를 맞혀도 피해는 한 번만 들어갑니다."
+featured_summary: "플레이어 이동과 전투, 장비 교체를 맡았습니다. 한 번 휘두른 무기가 같은 적의 여러 부위에 닿아도 피해는 한 번만 들어가도록 했습니다."
 resume_line: "Unity·C# / 플레이어 전투와 장비, 일반 적 AI와 보스 10종의 초기 동작, 씬 전환과 저장·복구"
 ---
 
@@ -43,7 +45,7 @@ resume_line: "Unity·C# / 플레이어 전투와 장비, 일반 적 AI와 보스
 ## 한 번 공격했는데 같은 적이 여러 번 맞은 이유
 {: #combat-hit }
 
-![숲 스테이지에서 기사가 적을 공격하는 장면]({{ '/images/projects/knight-only.jpg' | relative_url }})
+<img src="{{ '/images/projects/knight-only.jpg' | relative_url }}" alt="숲 스테이지에서 기사가 적을 공격하는 장면" width="1920" height="1080" loading="lazy" decoding="async">
 
 처음에는 공격 범위 안에 있는 충돌체마다 피해를 줬습니다. 그래서 무기를 한 번 휘둘러 같은 적의 충돌체 두 개를 맞히면 피해가 두 번 들어갔습니다.
 
@@ -51,7 +53,7 @@ resume_line: "Unity·C# / 플레이어 전투와 장비, 일반 적 AI와 보스
 
 [공격 대상 중복 제거 코드](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Player/PlayerController.cs#L1576-L1609)
 
-## 방향키를 누른 채 대시하면
+## 방향키를 누른 채 대시할 때 속도가 바뀌던 이유
 {: #dash }
 
 방향키를 누른 채 대시하거나 적에게 맞으면 일반 이동 코드가 대시와 넉백의 속도를 덮어썼습니다.
@@ -60,14 +62,20 @@ resume_line: "Unity·C# / 플레이어 전투와 장비, 일반 적 AI와 보스
 
 [입력 조건](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Player/PlayerController.cs#L950-L963) · [공격 입력](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Player/PlayerController.cs#L1258-L1267) · [물리 갱신](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Player/PlayerController.cs#L2435-L2443)
 
-[16단계로 나눈 튜토리얼](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Tutorial/TutorialManager.cs#L80-L110)에서는 현재 단계에 맞춰 대시·공격·인벤토리 사용을 허용합니다. 하향 점프 때는 딛고 있던 발판과의 충돌만 껐다가 몸체가 발판 아래로 내려가면 다시 켭니다.
+### 행동에 따라 입력과 충돌을 제한한 경우
+
+[16단계로 나눈 튜토리얼](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Tutorial/TutorialManager.cs#L80-L110)에서는 진행 단계에 맞춰 대시, 공격, 인벤토리 사용을 허용합니다. 아래로 점프할 때는 딛고 있던 발판과의 충돌만 껐다가 캐릭터가 발판 아래로 내려가면 다시 켭니다.
+
+<div class="case-back"><a href="#case-index">사례 목차로 ↑</a></div>
 
 ## 보스가 안전 필드 밖으로 나갔을 때
 {: #boss-field }
 
-![2스테이지 메인 보스가 안전 필드를 펼친 장면]({{ '/images/projects/knight-only-boss2.jpg' | relative_url }})
+<img src="{{ '/images/projects/knight-only-boss2.jpg' | relative_url }}" alt="2스테이지 메인 보스가 안전 필드를 펼친 장면" width="1920" height="1080" loading="lazy" decoding="async">
 
-제가 구현한 2스테이지 보스의 안전 필드는 18초 동안 유지됩니다. 필드 안에서 보스는 피해를 40% 덜 받고 4.5초마다 최대 체력의 1%를 회복합니다. 필드 밖에 머문 지 4.5초가 지나면 복귀 공격을 시도하고, 8초가 되면 공격이나 스턴보다 강제 복귀를 우선합니다.
+제가 구현한 2스테이지 보스의 안전 필드는 18초 동안 유지됩니다. 이때 보스가 받는 피해는 **필드 밖에서 12%, 안에서 40%** 줄어듭니다. 필드 안에서는 4.5초마다 최대 체력의 1%도 회복합니다.
+
+보스가 필드 밖에 머문 지 4.5초가 지나면 복귀 공격을 시도합니다. 8초가 되면 공격이나 스턴보다 강제 복귀를 우선합니다.
 
 보스가 공격하는 중에도 컴포넌트의 `Update`에서 체력 회복과 필드 만료를 처리합니다. 보스 AI가 먼저 실행되는 프레임에는 AI의 `Tick`에서도 만료 여부를 확인해 방어 효과가 남지 않게 했습니다.
 
@@ -85,9 +93,11 @@ resume_line: "Unity·C# / 플레이어 전투와 장비, 일반 적 AI와 보스
 
 [기존 동작](https://github.com/jinu217/KO/blob/6297c5cd41caa7df5b888c55099f5849f25a747b/Assets/Scripts/Player/PlayerStatus.cs#L60-L115) · [배율과 탈진 추가](https://github.com/jinu217/KO/commit/f047849350633b20346eebcb4f2eb10cfb1b4c9d) · [구간별 배율 계산](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Player/PlayerStatus.cs#L128-L181)
 
-![Knight Only의 NPC 장비 상점]({{ '/images/projects/knight-only-shop.jpg' | relative_url }})
+<img src="{{ '/images/projects/knight-only-shop.jpg' | relative_url }}" alt="Knight Only의 NPC 장비 상점" width="1920" height="1080" loading="lazy" decoding="async">
 
 장비를 바꿀 때도 기본 능력치에서 효과를 다시 계산합니다. 장비 상점과 대장간, 버프 상점이 공통으로 쓰는 기능은 `NPCShopBase`에 모았습니다.
+
+<div class="case-back"><a href="#case-index">사례 목차로 ↑</a></div>
 
 ## 저장에 실패해도 현재 씬에서 계속 플레이하려면
 {: #save-recovery }
