@@ -90,7 +90,7 @@ body { letter-spacing: -.025em; }
 .stack-list dt { color: var(--muted); font-size: 14px; }
 .stack-list dd { font-weight: 500; }
 .resume-section { padding-top: 38px; }
-.section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.section-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin-bottom: 18px; }
 .section-heading h2 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -.05em; }
 .section-heading a, .case-link, .project-return a { font-size: 14px; font-weight: 600; }
 .featured-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }

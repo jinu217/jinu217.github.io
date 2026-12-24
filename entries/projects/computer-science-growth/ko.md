@@ -9,7 +9,7 @@ commit_record: { date: "2026.12.24", branch: "dev", mine: 42, total: 122 }
 permalink: /projects/computer-science-growth/
 date: 2025-11-15
 year: 2025
-period: "2025.08–11 개발"
+period: "2025.08–11"
 image: "/images/projects/computer-science-growth.png"
 thumbnail: "/images/projects/computer-science-growth.png"
 cover: "/images/projects/computer-science-growth.png"
@@ -26,15 +26,15 @@ pdf_start: 27
 pdf_end: 28
 ---
 
-교내 게임 개발 동아리에서 기획자 1명, 개발자 4명, 디자이너 2명이 팀을 꾸렸습니다. 2025년 8월부터 11월까지 저는 PM 겸 프로그래머로 각자 맡을 일을 조율했습니다.
+교내 게임 개발 동아리에서 기획자 1명, 개발자 4명, 디자이너 2명이 팀을 꾸렸습니다. 저는 PM 겸 프로그래머로 일정과 역할을 조율했습니다. 팀은 2025년 8월부터 11월까지 게임을 개발했고, 학교 축제에서 시연한 뒤 2026년 2월까지 피드백을 반영했습니다.
 
 ## 플레이어 방향을 중심으로 펼치는 부채꼴 탄막
 
-2스테이지 보스는 플레이어 쪽으로 다섯 발을 20° 범위에 펼쳐 쏩니다. 부채꼴 양 끝에 한 발씩 놓으면 다섯 발 사이에 네 구간이 생깁니다. 그래서 탄이 두 발 이상일 때는 전체 각도를 탄 수에서 1을 뺀 값으로 나눕니다.
+2스테이지 보스는 플레이어를 향해 20° 범위로 탄을 펼쳐 쏩니다. 부채꼴 양 끝을 포함해 다섯 발을 고르게 배치하면 탄 사이에 네 구간이 생깁니다. 전체 각도 20°를 네 구간으로 나누면 발사 각도는 5°씩 차이 납니다.
 
 **20° ÷ (5 − 1) = 5° 간격**
 
-플레이어를 향한 방향을 0°로 잡고 −10°, −5°, 0°, 5°, 10°로 동시에 발사합니다. 2스테이지 혼합 구간에서는 직선 연사 두 번과 이 부채꼴 사격 한 번을 반복합니다.
+보스가 플레이어를 바라보는 방향을 0°로 잡고 −10°, −5°, 0°, 5°, 10°로 동시에 발사합니다. 2스테이지 혼합 구간에서는 직선 연사 두 번과 이 부채꼴 사격 한 번을 반복합니다.
 
 [발사 방향 계산](https://github.com/jinu217/MiniGame_2025_2/blob/c27a1250ea92c0ba11b0a28b70a47c4098bfa146/Assets/Scripts/Boss/Boss_Stage2.cs#L40-L69) · [2스테이지 프리팹](https://github.com/jinu217/MiniGame_2025_2/blob/c27a1250ea92c0ba11b0a28b70a47c4098bfa146/Assets/Prefabs/BossPrefabs/Boss2_test.prefab#L107-L110)
 
@@ -48,6 +48,6 @@ pdf_end: 28
 
 ## 학교 축제 시연 이후의 조정
 
-축제 시연 후 팀에서는 기획 담당자의 의견을 받아 스테이지 제한 시간을 두 차례 줄였습니다. 처음에는 140초였고, [2026년 1월 19일에는 90초](https://github.com/jinu217/MiniGame_2025_2/commit/5e7d77ce36a0e45a116e81079c65e090505d7106), [2월 2일에는 75초](https://github.com/jinu217/MiniGame_2025_2/blob/a0755cedc25c4c5e54d995f787c94400350d1486/Assets/Scripts/UI/TimerTest.cs#L10)로 조정했습니다. 보스의 체력과 탄 한 발의 피해량도 낮췄습니다.
+기획 담당자의 의견에 따라 팀은 스테이지 제한 시간을 두 차례 줄였습니다. 처음에는 140초였고, [2026년 1월 19일에는 90초](https://github.com/jinu217/MiniGame_2025_2/commit/5e7d77ce36a0e45a116e81079c65e090505d7106), [2월 2일에는 75초](https://github.com/jinu217/MiniGame_2025_2/blob/a0755cedc25c4c5e54d995f787c94400350d1486/Assets/Scripts/UI/TimerTest.cs#L10)로 조정했습니다. 보스의 체력과 탄 한 발의 피해량도 낮췄습니다.
 
 전체 PR 20건 중 [보스 개발](https://github.com/jinu217/MiniGame_2025_2/pull/18)을 포함해 17건을 제가 올렸고, 그중 16건이 병합됐습니다.

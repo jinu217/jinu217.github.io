@@ -33,30 +33,30 @@ role: "4인 팀 · 프로그래머"
 technologies: [Unity, "C#", Input System]
 code: "https://github.com/jinu217/KO/tree/develop"
 demo: ""
-excerpt: "졸업작품으로 만든 2D 액션 로그라이크입니다. 플레이어 전투와 적 AI, 보스의 초기 패턴을 구현하고 씬 전환과 저장·복구를 맡았습니다."
-featured_summary: "플레이어의 이동과 전투, 장비 교체를 맡았습니다. 여러 적을 한 번에 공격할 때도 같은 적에게는 피해를 한 번만 주도록 했습니다."
-resume_line: "Unity·C# / 플레이어 전투와 장비, 적 AI와 보스 패턴, 씬 전환과 저장·복구"
+excerpt: "졸업작품으로 만든 2D 액션 로그라이크입니다. 플레이어 전투와 일반 적 AI, 보스 10종의 초기 동작을 구현하고 씬 전환과 저장·복구를 맡았습니다."
+featured_summary: "플레이어의 이동과 전투, 장비 교체를 맡았습니다. 무기를 휘둘러 같은 적의 충돌체 여러 개를 맞혀도 피해는 한 번만 들어갑니다."
+resume_line: "Unity·C# / 플레이어 전투와 장비, 일반 적 AI와 보스 10종의 초기 동작, 씬 전환과 저장·복구"
 ---
 
 프로그래머 3명과 디자이너 1명이 2025년 12월에 기획을 시작했습니다. 2026년 4월부터 개발해 11월에 프로젝트를 마무리했습니다. 저는 플레이어가 적과 싸우고 장비를 바꾼 뒤 다음 스테이지로 넘어가는 과정을 맡았습니다.
 
-## 한 번의 공격으로 여러 적을 맞힐 때
+## 한 번 공격했는데 같은 적이 여러 번 맞은 이유
 {: #combat-hit }
 
 ![숲 스테이지에서 기사가 적을 공격하는 장면]({{ '/images/projects/knight-only.jpg' | relative_url }})
 
-공격 범위 안의 충돌체를 하나씩 처리하다 보니 충돌체가 여러 개인 적은 한 번만 공격해도 피해를 여러 번 받았습니다.
+처음에는 공격 범위 안에 있는 충돌체마다 피해를 줬습니다. 그래서 무기를 한 번 휘둘러 같은 적의 충돌체 두 개를 맞히면 피해가 두 번 들어갔습니다.
 
-일반 공격마다 **이미 맞은 적의 ID**를 `HashSet`에 기록하도록 바꿨습니다. 각 충돌체의 상위 객체에서 `IDamageable`을 찾아 대상 ID를 넣고, 중복으로 `Add`가 실패하면 건너뜁니다. 다음 공격 때는 집합을 새로 만들어 같은 적을 다시 맞힐 수 있습니다.
+지금은 일반 공격을 시작할 때마다 `HashSet`을 새로 만들어 **이미 맞은 적의 ID**를 기록합니다. 충돌체의 상위 객체에서 `IDamageable`을 찾아 그 대상의 ID를 추가합니다. 이미 기록한 ID라면 `HashSet.Add`가 `false`를 반환하므로 피해를 다시 주지 않습니다. 다음 공격에서는 같은 적을 다시 맞힐 수 있습니다.
 
 [공격 대상 중복 제거 코드](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Player/PlayerController.cs#L1576-L1609)
 
 ## 방향키를 누른 채 대시하면
 {: #dash }
 
-방향키를 누른 채 대시하거나 적에게 맞으면 움직임이 어색했습니다. 일반 이동 코드가 대시와 넉백의 속도를 덮어쓰고 있었습니다.
+방향키를 누른 채 대시하거나 적에게 맞으면 일반 이동 코드가 대시와 넉백의 속도를 덮어썼습니다.
 
-입력 콜백에서 현재 행동에 따라 점프와 공격을 제한했습니다. 이미 누르고 있는 방향키도 영향을 주기 때문에 `FixedUpdate`에서는 대시와 넉백이 끝날 때까지 일반 이동을 건너뜁니다. 대시가 끝나면 저장해 둔 중력 배율을 복원합니다.
+입력 콜백에서 현재 행동에 따라 점프와 공격을 제한해도 이미 누르고 있던 방향키는 여전히 이동에 영향을 줬습니다. 그래서 `FixedUpdate`에서 대시나 넉백이 끝날 때까지 일반 이동을 건너뛰도록 했습니다. 대시가 끝나면 저장해 둔 중력 배율도 복원합니다.
 
 [입력 조건](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Player/PlayerController.cs#L950-L963) · [공격 입력](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Player/PlayerController.cs#L1258-L1267) · [물리 갱신](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Player/PlayerController.cs#L2435-L2443)
 
@@ -81,7 +81,7 @@ resume_line: "Unity·C# / 플레이어 전투와 장비, 적 AI와 보스 패턴
 
 ## BPM과 장비에 따른 능력치 계산
 
-팀원이 만든 BPM·SP·명상 시스템에 구간별 배율과 탈진, 공격 적중 시 SP 수급을 추가했습니다. 공격이나 대시로 BPM이 오르고 명상으로 낮아질 때마다 기본 능력치를 바꾸면 배율이 겹칠 수 있습니다. 기본값은 유지하고 행동 시점에 현재 구간의 배율을 곱합니다.
+팀원이 만든 BPM·SP·명상 시스템에 구간별 배율과 탈진을 추가하고, 공격이 적중하면 SP를 얻도록 했습니다. 공격과 대시는 BPM을 높이고 명상은 BPM을 낮춥니다. 구간이 바뀔 때마다 기본 능력치를 수정하면 배율이 중복 적용될 수 있어, 행동하는 순간에만 기본값에 해당 구간의 배율을 곱합니다.
 
 [기존 동작](https://github.com/jinu217/KO/blob/6297c5cd41caa7df5b888c55099f5849f25a747b/Assets/Scripts/Player/PlayerStatus.cs#L60-L115) · [배율과 탈진 추가](https://github.com/jinu217/KO/commit/f047849350633b20346eebcb4f2eb10cfb1b4c9d) · [구간별 배율 계산](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Player/PlayerStatus.cs#L128-L181)
 
@@ -89,7 +89,7 @@ resume_line: "Unity·C# / 플레이어 전투와 장비, 적 AI와 보스 패턴
 
 장비를 바꿀 때도 기본 능력치에서 효과를 다시 계산합니다. 장비 상점과 대장간, 버프 상점이 공통으로 쓰는 기능은 `NPCShopBase`에 모았습니다.
 
-## 저장에 실패하면 현재 씬에서 다시 움직이도록
+## 저장에 실패해도 현재 씬에서 계속 플레이하려면
 {: #save-recovery }
 
 팀원이 설계한 저장 구조에서는 출구를 통과할 때 다음 씬 이름을 영구 데이터에, 진입 위치 ID를 회차 데이터에 기록합니다. 저장에 실패해 한쪽만 되돌리면 다른 씬의 진입 위치를 참조할 수 있었습니다.
@@ -112,4 +112,4 @@ Unity 6000.3.28f1 임시 프로젝트에서 코인을 10개, 20개 순서로 저
 
 ## 협업 기록
 
-팀원이 함께 수정하는 [핵심 스크립트 7개의 한국어 설명](https://github.com/jinu217/KO/commit/3104419e9b47690530ac1ca13dc079c929bb1d7e)을 보강하고 [적의 중복 공격 타이머](https://github.com/jinu217/KO/commit/f4dd4dd9516c26c8bdc767ce69b738ce39ed1241)를 정리했습니다.
+팀원들과 함께 수정하는 [핵심 스크립트 7개의 한국어 설명](https://github.com/jinu217/KO/commit/3104419e9b47690530ac1ca13dc079c929bb1d7e)을 보강하고 [적의 중복 공격 타이머](https://github.com/jinu217/KO/commit/f4dd4dd9516c26c8bdc767ce69b738ce39ed1241)를 정리했습니다.
