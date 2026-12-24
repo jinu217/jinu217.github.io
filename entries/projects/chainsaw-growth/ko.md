@@ -54,8 +54,8 @@ resume_line: "토스 미니게임 출시·운영 / 전기톱 조작, 과열과 �
 
 손을 떼는 순간부터 전기톱이 식었고, 식는 속도는 열이 쌓이는 속도의 세 배였습니다. AI로 연타가 유리해지는 입력 간격을 계산한 뒤 그 간격으로 직접 눌러 보며 공격이 이어지는지 확인했습니다. 기획자와 상의해 공격 간격은 그대로 두고 발열량과 냉각 규칙을 바꿨습니다.
 
-- **발열** — 출시 빌드에서는 버튼을 누른 시간이 0.2초 이하면 기본 발열량에 10을 곱한 뒤 1을 더합니다.
-- **냉각** — 손을 뗀 뒤 0.2초 동안은 열이 식지 않습니다. 그다음부터는 짧게 눌렀을 때 초당 6, 길게 눌렀을 때 초당 11씩 열이 줄어듭니다.
+- **발열:** 출시 빌드에서는 버튼을 누른 시간이 0.2초 이하면 기본 발열량에 10을 곱한 뒤 1을 더합니다.
+- **냉각:** 손을 뗀 뒤 0.2초 동안은 열이 식지 않습니다. 그다음부터는 짧게 눌렀을 때 초당 6, 길게 눌렀을 때 초당 11씩 열이 줄어듭니다.
 
 강화하지 않은 전기톱이 완전히 식은 상태에서 버튼을 **0.1초** 누르면 다음과 같이 열이 쌓입니다.
 
@@ -74,7 +74,7 @@ Unity에서 C#의 `Haptics.Generate`를 WebGL 템플릿의 JavaScript 함수에 
 
 [기존 진동 처리](https://github.com/jinu217/app-in-toss/blob/97661ff3cc1d806b5b0eaf9d725caa988fd72620/private/unity-project/Assets/WebGLTemplates/TossHaptics/index.html#L15-L19) · [대기 횟수와 재생 간격](https://github.com/jinu217/app-in-toss/blob/f2ea160e2f1661fcfa85ab90e912eb7e6f665aac/private/unity-project/Assets/WebGLTemplates/TossHaptics/index.html#L16-L76)
 
-## 게임이 멈춰도 끝나야 하는 처리
+## 게임이 멈춰도 계속돼야 하는 처리
 
 - 게임 오버 화면에 일시 정지 패널이 겹쳐 보였습니다. 게임 오버 이벤트가 발생하면 패널을 닫고 일시 정지 버튼을 비활성화하도록 했습니다. [패널 정리](https://github.com/jinu217/app-in-toss/blob/a3d87c265a15a5eb05589dff38aa6c2805942372/private/unity-project/Assets/Scripts/Manager/GameOverManager.cs#L69-L73)
 - 게임을 일시 정지하면 쓰러진 나무의 회수 타이머도 멈췄습니다. `WaitForSecondsRealtime`으로 실제 경과 시간을 재서 일시 정지 중에도 나무를 오브젝트 풀에 반환하도록 했습니다. 나무를 재사용할 때 상태를 초기화하는 방식은 팀원과 함께 설계했습니다. [나무 회수](https://github.com/jinu217/app-in-toss/blob/67624fc3736cfab5af6034096795ef00b6809bc6/private/unity-project/Assets/Scripts/In-game/Tree.cs#L141-L147)
@@ -82,7 +82,7 @@ Unity에서 C#의 `Haptics.Generate`를 WebGL 템플릿의 JavaScript 함수에 
 ## 전기톱 강화와 보스 전용 구간
 {: #boss-area }
 
-가장 가까운 나무가 바뀌면 화면에 표시할 대상과 첫 타격을 갱신합니다. 손을 떼거나 목표가 사라지면 공격 타이머를 초기화합니다.
+가장 가까운 나무가 바뀌면 화면에 표시할 대상도 바꿉니다. 나무 하나를 베면 다음 나무가 앞으로 오자마자 첫 타격이 들어갑니다. 손을 떼거나 목표가 사라지면 공격 타이머를 초기화합니다.
 
 장비를 강화하면 공격력과 공격 간격, 과열 한계와 반동이 달라집니다. 출시 당시에는 과열 한계에 고정값을 더했습니다. 출시 후에는 전기톱의 기본 과열 한계에 비례해 보너스가 늘어나도록 바꿨습니다.
 

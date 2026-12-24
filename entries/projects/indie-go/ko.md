@@ -62,7 +62,7 @@ resume_line: "온라인·로컬 윷놀이 / 개발자 4명의 작업 조율, 공
 
 다른 윷과 닿지 않으면 중심 높이를 윷 두께의 절반으로 정하고 **기울기 탐색 25회를 건너뜁니다**. 접촉점이 있을 때만 최대 25개 각도를 비교해 다른 윷을 파고들지 않는 자세를 찾습니다.
 
-검증용 시드 100개로 윷이 판을 뚫거나 판 밖으로 나가는지 검사했습니다. 위에서 봤을 때 윷이 겹치는 지점 1,520곳에서 두 윷의 높이를 비교했습니다. 검사한 지점에서는 윷이 서로 파고들지 않았습니다. 백도부터 모까지 여섯 가지 결과에 맞게 윗면이 보이는지도 확인했습니다.
+검증용 시드 100개로 검사했을 때 윷이 판을 뚫거나 판 밖으로 나간 경우는 없었습니다. 위에서 봤을 때 윷이 겹치는 지점 1,520곳에서 두 윷의 높이를 비교했습니다. 검사한 지점에서는 윷이 서로 파고들지 않았습니다. 백도부터 모까지 여섯 가지 결과에 맞게 윗면이 보이는지도 확인했습니다.
 
 [착지 순서](https://github.com/jinu217/HK-INDIE-GO/blob/53f5cb878dd81836ab995218db8935498967a208/unity/INDIE-GO/Assets/Scripts/Managers/YutThrowManager.cs#L330-L377) · [결과별 면 배치](https://github.com/jinu217/HK-INDIE-GO/blob/53f5cb878dd81836ab995218db8935498967a208/unity/INDIE-GO/Assets/Scripts/Managers/YutThrowManager.cs#L391-L430) · [착지 자세 계산](https://github.com/jinu217/HK-INDIE-GO/blob/41628fd59bbbcca33131b75f595a2bf116cae589/unity/INDIE-GO/Assets/Scripts/Managers/YutLandingSolver.cs#L28-L103) · [최적화 전후](https://github.com/jinu217/HK-INDIE-GO/commit/41628fd59bbbcca33131b75f595a2bf116cae589) · [검증 코드](https://github.com/jinu217/HK-INDIE-GO/blob/41628fd59bbbcca33131b75f595a2bf116cae589/unity/INDIE-GO/Assets/Scripts/Test/YutLandingChecks.cs#L14-L67)
 
@@ -73,9 +73,9 @@ resume_line: "온라인·로컬 윷놀이 / 개발자 4명의 작업 조율, 공
 
 2인 1조 모드에서 1P와 3P를 같은 팀으로 배정하자 3P 차례에도 1P 패드로 윷이 던져졌습니다. 두 사람이 캐릭터 하나를 공유하는데, 패드를 찾을 때 캐릭터 번호만 쓰고 있어 두 사람을 구분할 수 없었습니다.
 
-**현재 차례인 참가자의 번호**로 패드를 찾고, 참가자 정보가 없을 때만 캐릭터 번호를 쓰도록 바꿨습니다. 패드로 참가한 첫 프레임은 건너뜁니다. 던지기 대기 상태에서만 입력을 받고, 스킬을 고르는 동안에는 무시합니다.
+**현재 차례인 참가자의 번호**로 패드를 찾고, 참가자 정보가 없을 때만 캐릭터 번호를 쓰도록 바꿨습니다. 패드로 막 참가한 순간의 입력은 던지기로 처리하지 않습니다. 던지기 대기 상태에서만 입력을 받고, 스킬을 고르는 동안에는 무시합니다.
 
-수정 후 가상 패드로 3P 차례에 1P와 3P가 차례로 던지기 버튼을 누르는 상황을 재현했습니다. 1P의 입력은 무시됐고 3P의 패드로만 윷이 던져졌습니다.
+수정 후 가상 패드로 3P 차례에 1P가 먼저 던지기 버튼을 누르고 이어서 3P가 누르는 상황을 재현했습니다. 1P의 입력은 무시됐고 3P의 패드로만 윷이 던져졌습니다.
 
 [첫 수정](https://github.com/jinu217/HK-INDIE-GO/blob/7004f77665e279dea249d052c8dc36d6a45cceaa/unity/INDIE-GO/Assets/Scripts/InGame/InGamePieceDebugController.cs#L288-L301) · [현재 참가자의 패드로 던지기 요청](https://github.com/jinu217/HK-INDIE-GO/blob/53f5cb878dd81836ab995218db8935498967a208/unity/INDIE-GO/Assets/Character/Char_Scripts/CharacterPieceInteractionController.cs#L148-L189)
 
@@ -88,9 +88,9 @@ resume_line: "온라인·로컬 윷놀이 / 개발자 4명의 작업 조율, 공
 
 Unity 플레이 모드에서 가상 키보드와 마우스, 패드를 연결해 입력과 설정을 검사했습니다. 아래 자동 테스트 107개는 모두 통과했습니다. 앞서 소개한 3P 차례의 패드 오류는 별도 시나리오로 확인했습니다.
 
-- [게임 입력 36개](https://github.com/jinu217/HK-INDIE-GO/blob/53f5cb878dd81836ab995218db8935498967a208/unity/INDIE-GO/Assets/Scripts/Test/GameInputVerification.cs#L114-L216) — 패드별 입력 분리와 재연결
-- [설정 화면 38개](https://github.com/jinu217/HK-INDIE-GO/blob/53f5cb878dd81836ab995218db8935498967a208/unity/INDIE-GO/Assets/Scripts/Editor/SettingsUIVerification.cs#L35-L111) — 해상도 선택과 적용 전 상태 유지
-- [인게임 설정 33개](https://github.com/jinu217/HK-INDIE-GO/blob/53f5cb878dd81836ab995218db8935498967a208/unity/INDIE-GO/Assets/Scripts/Test/InGameSettingsVerification.cs#L77-L152) — 설정 창이 열린 동안 던지기 입력 차단, 글자 크기 즉시 저장
+- [게임 입력 36개](https://github.com/jinu217/HK-INDIE-GO/blob/53f5cb878dd81836ab995218db8935498967a208/unity/INDIE-GO/Assets/Scripts/Test/GameInputVerification.cs#L114-L216): 패드별 입력 분리와 재연결
+- [설정 화면 38개](https://github.com/jinu217/HK-INDIE-GO/blob/53f5cb878dd81836ab995218db8935498967a208/unity/INDIE-GO/Assets/Scripts/Editor/SettingsUIVerification.cs#L35-L111): 해상도 선택과 적용 전 상태 유지
+- [인게임 설정 33개](https://github.com/jinu217/HK-INDIE-GO/blob/53f5cb878dd81836ab995218db8935498967a208/unity/INDIE-GO/Assets/Scripts/Test/InGameSettingsVerification.cs#L77-L152): 설정 창이 열린 동안 던지기 입력 차단, 글자 크기 즉시 저장
 
 ## 순위표와 음량 설정
 

@@ -60,7 +60,7 @@ resume_line: "Unity·C# / 플레이어 전투와 장비, 일반 적 AI와 보스
 
 [입력 조건](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Player/PlayerController.cs#L950-L963) · [공격 입력](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Player/PlayerController.cs#L1258-L1267) · [물리 갱신](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Player/PlayerController.cs#L2435-L2443)
 
-[튜토리얼 16단계](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Tutorial/TutorialManager.cs#L80-L110)에서는 현재 단계에 맞춰 대시·공격·인벤토리 사용을 허용합니다. 하향 점프 때는 시작 발판과의 충돌만 껐다가 몸체가 발판 아래로 내려가면 다시 켭니다.
+[16단계로 나눈 튜토리얼](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Tutorial/TutorialManager.cs#L80-L110)에서는 현재 단계에 맞춰 대시·공격·인벤토리 사용을 허용합니다. 하향 점프 때는 딛고 있던 발판과의 충돌만 껐다가 몸체가 발판 아래로 내려가면 다시 켭니다.
 
 ## 보스가 안전 필드 밖으로 나갔을 때
 {: #boss-field }
@@ -75,13 +75,13 @@ resume_line: "Unity·C# / 플레이어 전투와 장비, 일반 적 AI와 보스
 
 저는 **보스 10종의 초기 동작**을 구현했습니다. 이후 팀원이 중간 보스와 2~5스테이지 메인 보스의 패턴과 연출을 크게 확장했고, 스킬 실행기는 함께 만들었습니다.
 
-일반 적이 플레이어를 발견하고 추격하는 행동도 맡았습니다. 중간 보스가 무기를 들어 올릴 때는 몸통과 무기 끝 사이에 공격 판정이 비는 구간을 보완했습니다.
+일반 적이 플레이어를 발견하고 추격하는 행동도 맡았습니다. 중간 보스가 무기를 들어 올릴 때 몸통과 무기 끝 사이에 공격 판정이 비던 구간도 메웠습니다.
 
 [4스테이지 초기 구현](https://github.com/jinu217/KO/commit/2dd94a9f4db54606e2ff32324687a6f0e01d9e4d) · [5스테이지 초기 구현](https://github.com/jinu217/KO/commit/11b936ca037e28c429e15d53e195c67a01cc8188) · [팀원의 후속 작업](https://github.com/jinu217/KO/commit/cdfb1e213124bc064c0c6080916b5bbe2412354b) · [일반 적](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Enemys/Enemy/EnemyController.cs) · [근접 공격 범위](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Enemys/Boss/Common/MidBossController.cs#L56-L91)
 
 ## BPM과 장비에 따른 능력치 계산
 
-팀원이 만든 BPM·SP·명상 시스템에 구간별 배율과 탈진을 추가하고, 공격이 적중하면 SP를 얻도록 했습니다. 공격과 대시는 BPM을 높이고 명상은 BPM을 낮춥니다. 구간이 바뀔 때마다 기본 능력치를 수정하면 배율이 중복 적용될 수 있어, 행동하는 순간에만 기본값에 해당 구간의 배율을 곱합니다.
+팀원이 만든 BPM(심장 박동 수)·SP·명상 시스템에 구간별 배율과 탈진을 추가하고, 공격이 적중하면 SP를 얻도록 했습니다. 공격과 대시는 BPM을 높이고 명상은 BPM을 낮춥니다. 구간이 바뀔 때마다 기본 능력치를 수정하면 배율이 중복 적용될 수 있어, 행동하는 순간에만 기본값에 해당 구간의 배율을 곱합니다.
 
 [기존 동작](https://github.com/jinu217/KO/blob/6297c5cd41caa7df5b888c55099f5849f25a747b/Assets/Scripts/Player/PlayerStatus.cs#L60-L115) · [배율과 탈진 추가](https://github.com/jinu217/KO/commit/f047849350633b20346eebcb4f2eb10cfb1b4c9d) · [구간별 배율 계산](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Player/PlayerStatus.cs#L128-L181)
 
@@ -104,12 +104,12 @@ resume_line: "Unity·C# / 플레이어 전투와 장비, 일반 적 AI와 보스
 
 Unity 6000.3.28f1 임시 프로젝트에서 코인을 10개, 20개 순서로 저장했습니다. 파일을 일부 잘라 내거나 비우고, 깨진 문자열이나 빈 JSON 객체도 넣어 봤습니다. 이런 경우를 포함해 **저장·복구 검사 21개를 모두 통과했습니다.**
 
-- 임시 파일만 절반 남았을 때는 정상 저장본에서 코인 20개를 읽었습니다.
+- 임시 파일을 쓰다가 끊겼을 때는 본 파일에서 코인 20개를 읽었습니다.
 - 본 파일이 손상되거나 사라졌을 때는 직전 백업에서 코인 10개를 되찾았습니다.
-- 두 파일이 모두 손상됐을 때는 예외 없이 `null`을 반환했습니다. 정상 백업이 없으면 복구할 수 없습니다.
+- 두 파일이 모두 손상됐을 때는 오류를 내지 않고 `null`을 반환했습니다. 정상 백업이 없으면 복구할 수 없습니다.
 
 [저장과 백업 복구 코드](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Save/Manager/SaveSystem.cs#L85-L153) · [저장 안정화 커밋](https://github.com/jinu217/KO/commit/c9a3fb6d8663dc2c5f98b7377ab852be6515d0fb)
 
 ## 협업 기록
 
-팀원들과 함께 수정하는 [핵심 스크립트 7개의 한국어 설명](https://github.com/jinu217/KO/commit/3104419e9b47690530ac1ca13dc079c929bb1d7e)을 보강하고 [적의 중복 공격 타이머](https://github.com/jinu217/KO/commit/f4dd4dd9516c26c8bdc767ce69b738ce39ed1241)를 정리했습니다.
+팀원들과 함께 수정하는 [핵심 스크립트 7개의 한국어 설명](https://github.com/jinu217/KO/commit/3104419e9b47690530ac1ca13dc079c929bb1d7e)을 보강하고, 두 곳에서 따로 설정하던 [적의 공격 타이머](https://github.com/jinu217/KO/commit/f4dd4dd9516c26c8bdc767ce69b738ce39ed1241)를 하나로 정리했습니다.
