@@ -69,7 +69,7 @@
   border-radius: 6px;
   background: transparent;
   color: var(--fg);
-  font: 13px/1.2 var(--mono);
+  font: 500 13px/1.2 var(--sans);
   text-decoration: none !important;
   transition: background-color .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
 }
@@ -139,6 +139,10 @@
   border-left: 3px solid var(--accent);
   background: var(--code-bg);
   color: var(--fg-soft);
+}
+
+.case-study-page .article-content blockquote > :last-child {
+  margin-bottom: 0;
 }
 
 .project-grid {

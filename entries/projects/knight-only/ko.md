@@ -59,7 +59,7 @@ Unity 6000.3.28f1 임시 프로젝트에서 코인을 10개, 20개 순서로 저
 
 ![숲 스테이지에서 기사가 적을 공격하는 장면]({{ '/images/projects/knight-only.jpg' | relative_url }})
 
-방향키를 누른 채 대시하거나 피격되면 일반 이동 코드가 속도를 덮어써 대시가 짧아지거나 넉백이 끊겼습니다. 입력 콜백에서 현재 행동에 따라 점프와 공격을 제한하고, `FixedUpdate`에서도 대시와 넉백 중에는 일반 이동을 건너뛰게 했습니다. 이렇게 하면 이미 눌러 둔 방향키도 속도를 바꾸지 못합니다. 대시가 끝나면 저장해 둔 중력 배율을 복원합니다.
+방향키를 누른 채 대시하거나 피격되면 일반 이동 코드가 속도를 덮어써 움직임이 어색해졌습니다. 입력 콜백에서 현재 행동에 따라 점프와 공격을 제한하고, `FixedUpdate`에서도 대시와 넉백 중에는 일반 이동을 건너뛰게 했습니다. 이렇게 하면 이미 눌러 둔 방향키도 속도를 바꾸지 못합니다. 대시가 끝나면 저장해 둔 중력 배율을 복원합니다.
 
 [입력 조건](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Player/PlayerController.cs#L950-L963) · [공격 입력](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Player/PlayerController.cs#L1258-L1267) · [물리 갱신](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Player/PlayerController.cs#L2435-L2443)
 

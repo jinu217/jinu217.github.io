@@ -2,7 +2,7 @@
 
 :root {
   --sans: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
-  --mono: 'DM Mono', monospace;
+  --mono: 'DM Mono', 'Noto Sans KR', 'Malgun Gothic', monospace;
   --bg: #f8faf9;
   --fg: #122526;
   --fg-soft: #344d50;
@@ -141,10 +141,11 @@ body { letter-spacing: -.025em; }
 .article-content ul, .about-steps { padding-left: 22px; }
 .article-content li { margin-bottom: 8px; }
 .article-content li::marker { color: var(--accent); }
-.article-content code { word-break: break-word; font-size: .92em; }
+.article-content code { font-family: var(--mono); word-break: break-word; font-size: .84em; }
 .article-content table { width: 100%; border-collapse: collapse; margin: 20px 0; }
 .article-content th, .article-content td { border-bottom: 1px solid var(--border); padding: 11px 9px; text-align: left; vertical-align: top; }
 .about-section { scroll-margin-top: 22px; }
+.page-count { font-family: var(--sans); letter-spacing: 0; }
 .item-list { background: transparent; }
 .item-list .item { grid-template-columns: 235px 1fr; padding-inline: 0; margin: 0; box-shadow: inset 0 1px var(--border); }
 .item-list .item-thumb { width: 100%; height: auto; aspect-ratio: 16/9; border-radius: 6px; }
