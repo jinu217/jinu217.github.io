@@ -20,6 +20,7 @@ technologies: [Unity, C#, New Input System]
 code: "https://github.com/jinu217/KO/tree/dev/BossTest"
 demo: ""
 excerpt: "2D 액션 로그라이크 졸업작품에서 플레이어 행동·전투, BPM·SP, 적·보스 AI, 씬 전환과 튜토리얼을 맡아 개발하고 있습니다."
+featured_summary: "2D 액션 로그라이크의 전투를 맡았습니다. 한 번의 공격으로 같은 적이 여러 번 피해를 받지 않도록 대상 ID로 중복을 걸렀습니다."
 resume_line: "Unity·C# / 플레이어 이동·전투, BPM·SP, 적·보스 AI(Stage 1~5), 씬 전환, 튜토리얼"
 ---
 

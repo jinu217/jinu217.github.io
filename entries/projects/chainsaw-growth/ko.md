@@ -20,6 +20,7 @@ technologies: [Unity, C#, WebGL]
 code: "https://github.com/jinu217/app-in-toss/tree/game"
 demo: ""
 excerpt: "전기톱 공격·과열과 성장 흐름을 맡았고, 토스 앱 미니게임으로 출시해 2026년 9월까지 운영했습니다."
+featured_summary: "나무를 연달아 벨 때 휴대폰 진동이 빠지는 문제를 발견했습니다. 진동 요청을 큐에 쌓고 120ms 간격으로 재생하도록 바꿨습니다."
 resume_line: "Unity·C#·WebGL / 전기톱·과열·성장, 앱인토스 진동 연동, 출시 뒤 2026.09까지 운영"
 ---
 

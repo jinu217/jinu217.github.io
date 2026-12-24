@@ -20,6 +20,7 @@ technologies: [Unity, C#, UI, Input]
 code: "https://github.com/jinu217/HK-INDIE-GO"
 demo: ""
 excerpt: "윷놀이 게임의 PM 겸 프로그래머로 공통 구조와 UI 전반, 윷 던지기를 맡고 팀 작업을 통합하고 있습니다."
+featured_summary: "윷이 정해진 결과대로 착지하도록 궤적을 계산했습니다. 시드 100개로 윷이 겹치거나 판을 벗어나는지 검사하는 스크립트도 만들었습니다."
 resume_line: "Unity·C# / 공통 구조·UI 전반·윷 던지기·설정, PM으로 기능 분담과 통합"
 ---
 
