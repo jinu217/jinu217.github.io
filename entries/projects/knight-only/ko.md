@@ -59,7 +59,7 @@ resume_line: "Unity·C# / 플레이어 전투와 장비, 일반 적 AI와 보스
 
 방향키를 누른 채 대시하거나 적에게 맞으면 일반 이동 코드가 대시와 넉백의 속도를 덮어쓸 수 있습니다.
 
-입력 콜백에서 점프와 공격을 제한해도 이미 누르고 있던 방향키의 입력값은 남아 있습니다. 그래서 `FixedUpdate`에서 대시나 넉백이 끝날 때까지 일반 이동 계산을 건너뛰도록 했습니다. 대시가 끝나면 저장해 둔 중력 배율도 복원합니다.
+Input System 콜백에서 점프와 공격을 제한해도 이미 누르고 있던 방향키의 입력값은 남아 있습니다. 그래서 `FixedUpdate`에서 대시나 넉백이 끝날 때까지 일반 이동 계산을 건너뛰도록 했습니다. 대시가 끝나면 저장해 둔 중력 배율도 복원합니다.
 
 [입력 조건](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Player/PlayerController.cs#L950-L963) · [공격 입력](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Player/PlayerController.cs#L1258-L1267) · [물리 갱신](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Player/PlayerController.cs#L2435-L2443)
 

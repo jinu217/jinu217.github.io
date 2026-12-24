@@ -91,7 +91,7 @@ resume_line: "Unity·C# / 온라인·로컬 윷놀이 / 개발자 4명의 작업
 
 연출 속도를 1배 또는 1.5배로 설정하면 말 이동과 윷 던지기에 함께 적용됩니다. UI 글자 크기는 세 단계로 나누고 설정 화면에서 미리 볼 수 있게 했습니다.
 
-Unity 플레이 모드에서 가상 키보드와 마우스, 패드를 연결해 입력과 설정을 검사했습니다. 아래 자동 테스트 107개는 모두 통과했습니다. 앞서 소개한 3P 차례의 패드 오류는 별도 시나리오로 확인했습니다.
+Unity 플레이 모드에서 Input System으로 가상 키보드와 마우스, 패드를 연결해 입력과 설정을 검사했습니다. 아래 자동 테스트 107개는 모두 통과했습니다. 앞서 소개한 3P 차례의 패드 오류는 별도 시나리오로 확인했습니다.
 
 - [게임 입력 36개](https://github.com/jinu217/HK-INDIE-GO/blob/53f5cb878dd81836ab995218db8935498967a208/unity/INDIE-GO/Assets/Scripts/Test/GameInputVerification.cs#L114-L216): 패드별 입력 분리와 재연결
 - [설정 화면 38개](https://github.com/jinu217/HK-INDIE-GO/blob/53f5cb878dd81836ab995218db8935498967a208/unity/INDIE-GO/Assets/Scripts/Editor/SettingsUIVerification.cs#L35-L111): 해상도 선택과 적용 전 상태 유지
