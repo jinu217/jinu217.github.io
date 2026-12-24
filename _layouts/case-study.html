@@ -36,7 +36,7 @@ layout: site
       </figure>
     {% endif %}
   </header>
-  <div class="article-content">{{ content }}</div>
+  <div class="article-content">{{ content | replace: '<a href="https://github.com/', '<a target="_blank" rel="noopener" href="https://github.com/' }}</div>
   {% if page.commit_record %}
   {% assign record = page.commit_record %}
   {% assign share = record.mine | times: 100.0 | divided_by: record.total | round: 1 %}

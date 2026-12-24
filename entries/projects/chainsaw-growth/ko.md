@@ -56,14 +56,14 @@ resume_line: "토스 미니게임 출시·운영 / 전기톱 조작, 과열과 �
 
 손을 떼는 순간부터 전기톱이 식었고, 식는 속도는 열이 쌓이는 속도의 세 배였습니다. AI로 연타가 유리해지는 입력 간격을 계산한 뒤 그 간격으로 직접 눌러 보며 공격이 이어지는지 확인했습니다. 기획자와 상의해 공격 간격은 그대로 두고 발열량과 냉각 규칙을 바꿨습니다.
 
-- **발열** — 출시 빌드에서는 버튼을 누른 시간이 0.2초 이하면 기본 발열량에 10을 곱한 뒤 1을 더합니다.
-- **냉각** — 손을 뗀 뒤 0.2초 동안은 열이 식지 않습니다. 그다음부터는 짧게 눌렀을 때 초당 6, 길게 눌렀을 때 초당 11씩 열이 줄어듭니다.
+- **발열:** 출시 빌드에서는 버튼을 누른 시간이 0.2초 이하면 기본 발열량에 10을 곱한 뒤 1을 더합니다.
+- **냉각:** 손을 뗀 뒤 0.2초 동안은 열이 식지 않습니다. 그다음부터는 짧게 눌렀을 때 초당 6, 길게 눌렀을 때 초당 11씩 열이 줄어듭니다.
 
 강화 전 전기톱의 기본 발열량은 **초당 3.1**입니다. 완전히 식은 상태에서 버튼을 **0.1초** 누르면 보정 전 발열량은 0.31입니다. 짧은 입력에 해당하므로 여기에 10을 곱하고 1을 더해 열이 4.1만큼 쌓입니다.
 
 **3.1 × 0.1 × 10 + 1 = 4.1**
 
-10월 28일 버전과 출시 빌드 모두 한 번에 쌓이는 열은 4.1이었습니다. 과열 한계가 20에서 10으로 낮아지면서 한 번의 입력으로 채우는 비율은 **20.5%에서 41%**로 두 배가 됐습니다.
+10월 28일 버전과 출시 빌드 모두 한 번에 쌓이는 열은 4.1이었습니다. 과열 한계가 20에서 10으로 낮아지면서 한 번의 입력으로 채우는 비율은 **<span class="nowrap">20.5%에서</span>** <span class="nowrap">**41%**로</span> 두 배가 됐습니다.
 
 [수정 전 발열과 냉각](https://github.com/jinu217/app-in-toss/blob/e9e548631bf497d7ac0322c829653008f28af6d9/private/unity-project/Assets/Scripts/ChainSaw_Move.cs#L234-L250) · [10월 28일 조정](https://github.com/jinu217/app-in-toss/commit/363a09da1b28d8dfa3b1567ec63d3dd03fc7825a) · [출시 빌드의 씬 설정](https://github.com/jinu217/app-in-toss/blob/092fb8a831b4d0c242e8dbab3c3706f015f1b316/private/unity-project/Assets/Scenes/Game.unity#L4355-L4365) · [발열 보정과 냉각 코드](https://github.com/jinu217/app-in-toss/blob/092fb8a831b4d0c242e8dbab3c3706f015f1b316/private/unity-project/Assets/Scripts/ChainSaw_Move.cs#L282-L315)
 
@@ -78,7 +78,7 @@ Unity에서 C#의 `Haptics.Generate`를 WebGL 템플릿의 JavaScript 함수에 
 
 [기존 진동 처리](https://github.com/jinu217/app-in-toss/blob/97661ff3cc1d806b5b0eaf9d725caa988fd72620/private/unity-project/Assets/WebGLTemplates/TossHaptics/index.html#L15-L19) · [대기 횟수와 재생 간격](https://github.com/jinu217/app-in-toss/blob/f2ea160e2f1661fcfa85ab90e912eb7e6f665aac/private/unity-project/Assets/WebGLTemplates/TossHaptics/index.html#L16-L76)
 
-## 게임이 멈춰도 계속돼야 하는 처리
+## 게임 오버 때 겹치는 패널과 일시 정지 중 남는 나무
 
 - 게임 오버 화면에 일시 정지 패널이 겹쳐 보였습니다. 게임 오버 이벤트가 발생하면 패널을 닫고 일시 정지 버튼을 비활성화하도록 했습니다. [패널 정리](https://github.com/jinu217/app-in-toss/blob/a3d87c265a15a5eb05589dff38aa6c2805942372/private/unity-project/Assets/Scripts/Manager/GameOverManager.cs#L69-L73)
 - 게임을 일시 정지하면 타이머도 멈춰 쓰러진 나무가 화면에 남았습니다. `WaitForSecondsRealtime`으로 지정한 시간만큼 기다린 뒤 `SetActive(false)`로 나무를 비활성화했습니다. 나무를 재사용할 때 상태를 초기화하는 방식은 팀원과 함께 설계했습니다. [나무 비활성화](https://github.com/jinu217/app-in-toss/blob/67624fc3736cfab5af6034096795ef00b6809bc6/private/unity-project/Assets/Scripts/In-game/Tree.cs#L141-L147)

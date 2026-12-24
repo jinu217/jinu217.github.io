@@ -14,12 +14,6 @@
       if (storedBackground || defaultBackground !== 'none') {
         document.documentElement.setAttribute('data-bg', storedBackground || defaultBackground);
       }
-
-      var storedFont = localStorage.getItem('font-style');
-      var defaultFont = '{{ site.appearance.font_style | default: "default" }}';
-      if ((storedFont || defaultFont) === 'hand') {
-        document.documentElement.setAttribute('data-font', 'hand');
-      }
     } catch (error) {}
   })();
 </script>

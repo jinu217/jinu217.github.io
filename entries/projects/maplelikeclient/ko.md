@@ -17,7 +17,7 @@ image: "/images/projects/maplelikeclient.png"
 thumbnail: "/images/projects/maplelikeclient.png"
 cover: "/images/projects/maplelikeclient.png"
 cover_width: 720
-cover_height: 431
+cover_height: 400
 cover_alt: "파란 플레이어가 지면에 서 있고 빨간 적이 얇은 발판 위에 있는 2D 액션 화면"
 thumbnail_alt: "MapleLikeClient의 지면과 공중 발판"
 label: "담당 구현"

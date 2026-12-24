@@ -46,7 +46,7 @@ appendix_end: 47
 
 팀원이 만든 맵 스크롤에 제가 자동 이동을 추가했습니다. 노드 사이의 연결선을 그리고 시작 위치에 맞춰 스크롤 범위도 조정했습니다.
 
-룰렛을 돌리기 전에 10칸 중 한 칸을 같은 확률로 뽑습니다. 같은 효과가 3칸이면 그 효과가 나올 확률은 30%입니다. 룰렛이 뽑힌 칸까지 돌아가면 결과를 전달합니다.
+룰렛을 돌리기 전에 10칸 중 한 칸을 같은 확률로 뽑습니다. 같은 효과가 3칸이면 그 효과가 나올 확률은 <span class="nowrap">30%입니다</span>. 룰렛이 뽑힌 칸까지 돌아가면 결과를 전달합니다.
 
 [경로 연결 조건](https://github.com/jinu217/Wheel-of-Fortune/blob/b05a9b3eefef31c69257533a6feb62cb88500aae/Assets/Scripts/Map/InGameEventNode.cs#L93-L110) · [노드 연결선](https://github.com/jinu217/Wheel-of-Fortune/blob/b05a9b3eefef31c69257533a6feb62cb88500aae/Assets/Scripts/Map/MapConnectionRenderer.cs#L68-L75) · [맵 스크롤](https://github.com/jinu217/Wheel-of-Fortune/blob/96b96b55ef231acb5d0cd37bad3dc4662a722780/Assets/Scripts/MapMouseScroll.cs#L34-L120) · [룰렛 추첨](https://github.com/jinu217/Wheel-of-Fortune/blob/b05a9b3eefef31c69257533a6feb62cb88500aae/Assets/Scripts/Roulette/RouletteController.cs#L333-L357)
 

@@ -48,7 +48,6 @@ appearance:
   recent_items_on_home: 4
   background_pattern: "none"
   theme_mode: "auto"
-  font_style: "default"
 
 plugins:
   - jekyll-feed

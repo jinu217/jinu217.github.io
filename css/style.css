@@ -2,7 +2,6 @@
   --accent-base: #00008b;
   --accent: var(--accent-base);
   --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --hand: "Patrick Hand", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --bg: #fdfdfd;
   --fg: #111;
@@ -32,7 +31,6 @@
 * { box-sizing: border-box; }
 body, h1, h2, h3, p, ul { margin: 0; padding: 0; }
 body { font: 400 16px/1.55 var(--sans); color: var(--fg); background: var(--bg); -webkit-text-size-adjust: 100%; transition: background-color .15s ease, color .15s ease; }
-:root[data-font="hand"] body { font-family: var(--hand); font-size: 19px; }
 h1, h2, h3, p, ul { margin-bottom: 15px; }
 img { max-width: 100%; vertical-align: middle; }
 a { color: var(--accent); text-decoration: none; }
@@ -75,9 +73,6 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; text-de
 :root[data-bg="dots"] .bg-toggle .icon-bg-none { display: none; }
 :root[data-bg="dots"] .bg-toggle .icon-bg-dots { display: block; }
 
-.font-toggle { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; padding: 0; border: 1px solid var(--border); border-radius: 50%; background: var(--bg); color: var(--fg-soft); cursor: pointer; transition: border-color .15s ease, color .15s ease; }
-.font-toggle:hover, .font-toggle:focus-visible { border-color: var(--accent); color: var(--accent); }
-.font-toggle.is-active { border-color: var(--accent); color: var(--accent); }
 
 :root[data-bg="grid"] body {
   background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);

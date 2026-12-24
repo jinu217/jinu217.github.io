@@ -34,11 +34,11 @@ pdf_end: 28
 
 ## 플레이어 방향을 중심으로 펼치는 부채꼴 탄막
 
-2스테이지 보스는 플레이어를 향해 20° 범위로 탄을 펼쳐 쏩니다. 부채꼴 양 끝을 포함해 다섯 발을 고르게 배치하면 탄 사이에 네 구간이 생깁니다. 전체 각도 20°를 네 구간으로 나누면 발사 각도는 5°씩 차이 납니다.
+2스테이지 보스는 플레이어를 향해 20° 범위로 탄을 펼쳐 쏩니다. 부채꼴 양 끝을 포함해 다섯 발을 고르게 배치하면 탄 사이에 네 구간이 생깁니다. 전체 각도 <span class="nowrap">20°를</span> 네 구간으로 나누면 발사 각도는 <span class="nowrap">5°씩</span> 차이 납니다.
 
 **20° ÷ (5 − 1) = 5° 간격**
 
-보스가 플레이어를 바라보는 방향을 0°로 잡고 −10°, −5°, 0°, 5°, 10°로 동시에 발사합니다. 2스테이지 혼합 구간에서는 직선 연사 두 번과 이 부채꼴 사격 한 번을 반복합니다.
+보스가 플레이어를 바라보는 방향을 <span class="nowrap">0°로</span> 잡고 −10°, −5°, 0°, 5°, <span class="nowrap">10°로</span> 동시에 발사합니다. 2스테이지 혼합 구간에서는 직선 연사 두 번과 이 부채꼴 사격 한 번을 반복합니다.
 
 [발사 방향 계산](https://github.com/jinu217/MiniGame_2025_2/blob/c27a1250ea92c0ba11b0a28b70a47c4098bfa146/Assets/Scripts/Boss/Boss_Stage2.cs#L40-L69) · [2스테이지 프리팹](https://github.com/jinu217/MiniGame_2025_2/blob/c27a1250ea92c0ba11b0a28b70a47c4098bfa146/Assets/Prefabs/BossPrefabs/Boss2_test.prefab#L107-L110)
 
@@ -46,7 +46,7 @@ pdf_end: 28
 
 페이즈에 따른 발사 주기와 탄속은 `ScriptableObject`에서 조정합니다. 부채꼴의 탄 수와 전체 각도, 반복 횟수는 각 보스의 프리팹에 저장했습니다. 탄의 크기와 속도를 바꾸는 동작은 컴포넌트로 분리해 여러 패턴에서 재사용했습니다.
 
-4·5스테이지 보스는 부채꼴 사격을 두 번 연달아 씁니다. 다섯 발을 25°로 펼치므로 탄 사이 간격은 6.25°입니다. 5스테이지에서는 작아지는 탄과 커지는 탄을 네 발씩 번갈아 쏘다가 다음 구간에서 부채꼴 사격에도 같은 크기 변화를 적용합니다.
+4·5스테이지 보스는 부채꼴 사격을 두 번 연달아 씁니다. 다섯 발을 <span class="nowrap">25°로</span> 펼치므로 탄 사이 간격은 <span class="nowrap">6.25°입니다</span>. 5스테이지에서는 작아지는 탄과 커지는 탄을 네 발씩 번갈아 쏘다가 다음 구간에서 부채꼴 사격에도 같은 크기 변화를 적용합니다.
 
 [페이즈 설정](https://github.com/jinu217/MiniGame_2025_2/blob/c27a1250ea92c0ba11b0a28b70a47c4098bfa146/Assets/Scripts/Boss/BossBase.cs#L59-L65) · [4스테이지 프리팹](https://github.com/jinu217/MiniGame_2025_2/blob/c27a1250ea92c0ba11b0a28b70a47c4098bfa146/Assets/Prefabs/BossPrefabs/Boss4_test.prefab#L117-L120) · [5스테이지 프리팹](https://github.com/jinu217/MiniGame_2025_2/blob/c27a1250ea92c0ba11b0a28b70a47c4098bfa146/Assets/Prefabs/BossPrefabs/Boss5_test.prefab#L111-L129) · [5스테이지 패턴](https://github.com/jinu217/MiniGame_2025_2/blob/c27a1250ea92c0ba11b0a28b70a47c4098bfa146/Assets/Scripts/Boss/Boss_Stage5.cs#L124-L224)
 
