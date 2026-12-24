@@ -21,7 +21,7 @@
 3. 저장소 **Settings → Pages → Build and deployment → Source**에서 **GitHub Actions**를 선택합니다.
 4. `.github/workflows/pages.yml`이 Jekyll 사이트를 빌드하고 배포합니다.
 
-로컬 Jekyll 환경이 있으면 `bundle install` 후 `bundle exec jekyll serve`로 확인할 수 있습니다. 현재 작업 환경에는 Ruby가 없어 로컬 Jekyll 빌드는 실행하지 못했습니다.
+로컬 Jekyll 환경이 있으면 `bundle install` 후 `bundle exec jekyll serve`로 확인할 수 있습니다.
 
 ## 출처
 

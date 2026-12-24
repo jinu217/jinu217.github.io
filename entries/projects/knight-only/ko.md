@@ -61,7 +61,7 @@ resume_line: "Unity·C# / 플레이어 전투와 장비, 일반 적 AI와 보스
 
 Input System 콜백에서 점프와 공격을 제한해도 이미 누르고 있던 방향키의 입력값은 남아 있습니다. 그래서 `FixedUpdate`에서 대시나 넉백이 끝날 때까지 일반 이동 계산을 건너뛰도록 했습니다. 대시가 끝나면 저장해 둔 중력 배율도 복원합니다.
 
-[입력 조건](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Player/PlayerController.cs#L950-L963) · [공격 입력](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Player/PlayerController.cs#L1258-L1267) · [물리 갱신](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Player/PlayerController.cs#L2435-L2443)
+[입력 조건](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Player/PlayerController.cs#L950-L963) · [공격 입력](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Player/PlayerController.cs#L1258-L1267) · [물리 갱신](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Player/PlayerController.cs#L2427-L2443)
 
 ### 행동에 따라 입력과 충돌을 제한한 경우
 
@@ -74,7 +74,7 @@ Input System 콜백에서 점프와 공격을 제한해도 이미 누르고 있�
 
 <img src="{{ '/images/projects/knight-only-boss2.jpg' | relative_url }}" alt="2스테이지 메인 보스가 안전 필드를 펼친 장면" width="1920" height="1080" loading="lazy" decoding="async">
 
-제가 구현한 2스테이지 보스의 안전 필드는 18초 동안 유지됩니다. 이때 보스가 받는 피해는 **필드 밖에서 12%, 안에서 40%** 줄어듭니다. 필드 안에서는 4.5초마다 최대 체력의 <span class="nowrap">1%도</span> 회복합니다.
+제가 구현한 2스테이지 보스의 안전 필드는 18초 동안 유지됩니다. 이때 보스가 받는 피해는 **필드 밖에서 12%, 안에서 40%** 줄어듭니다. 필드 안에서는 4.5초마다 최대 체력의 <span class="nowrap">1%씩</span> 회복합니다.
 
 보스가 필드 밖에 머문 지 4.5초가 지나면 복귀 공격을 시도합니다. 8초가 되면 공격이나 스턴보다 강제 복귀를 우선합니다.
 
@@ -107,7 +107,7 @@ Input System 콜백에서 점프와 공격을 제한해도 이미 누르고 있�
 
 저장이 필요한 출구에서는 두 값을 함께 보관하고, 저장에 성공한 뒤에만 다음 씬을 비동기로 불러옵니다. **실패하면 두 값을 원래대로 돌리고 전환을 취소합니다.** 로딩 패널을 닫고 입력과 게임 시간, 오디오를 복원해 플레이어가 출구로 다시 들어갈 수 있게 했습니다.
 
-[씬 전환과 위치 복원 코드](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Core/SceneTransitionManager.cs#L176-L289)
+[씬 전환과 위치 복원 코드](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Core/SceneTransitionManager.cs#L162-L271)
 
 ### 저장 중 게임이 종료되면 어디까지 복구할 수 있을까
 
