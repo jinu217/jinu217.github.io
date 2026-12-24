@@ -5,14 +5,14 @@
 ## 내용 수정
 
 - 이름, GitHub 주소, 사이트 주소: `_config.yml`
-- 첫 화면의 이력서 요약과 대표 프로젝트 순서: `_includes/page-home.html`
-- 프로젝트별 상세 내용과 코드 링크: `entries/projects/<프로젝트>/ko.md` (`order` 값이 `/work/` 목록 순서)
+- 첫 화면의 이력서 요약과 기술 목록: `_includes/page-home.html`
+- 프로젝트별 상세 내용과 코드 링크: `entries/projects/<프로젝트>/ko.md`. `order`로 모든 목록을 정렬하고 `featured: true`인 프로젝트를 첫 화면에 표시합니다. `case_id`는 상세 본문의 대표 사례 제목 ID와 일치해야 합니다.
 - 소개 페이지와 메뉴 문구: `_data/locales/ko.yml`
 - 디자인: `css/jinwoo.css`
 - 플레이 화면 이미지: `images/projects/`
-- 원본 상세 자료: `files/kim-jinwoo-portfolio.pdf`
+- 원본 상세 자료: `files/kim-jinwoo-portfolio.pdf`. 교체할 때 `_config.yml`의 `author.cv` 버전 값과 `portfolio_pages`, 프로젝트별 `pdf_start`, `pdf_end`, `appendix_start`, `appendix_end`를 확인합니다.
 
-프로젝트 화면 이미지는 제공된 포트폴리오 PDF에서 잘라 왔습니다. 넥슨 이력서에 기재된 학력·교육·이메일과 출시·시연·배포 성과도 반영했습니다. 직무 관련 교육 두 과정은 첫 화면에, 나머지는 소개 페이지에 요약했습니다. 생년월일·주소·전화번호는 공개 사이트에 넣지 않았습니다. 플레이 영상은 제공된 자료에 없어 추가하지 않았습니다. 공개할 영상이 생기면 각 프로젝트의 `demo` 값에 링크를 넣으면 됩니다.
+대표 프로젝트의 썸네일과 표지에는 게임의 첫 타이틀 화면을 사용합니다. 플레이와 설정 화면은 관련 기능을 설명하는 본문에 배치합니다. 공개 저장소가 없는 프로젝트는 `code`를 비워 둡니다.
 
 ## GitHub Pages 배포
 

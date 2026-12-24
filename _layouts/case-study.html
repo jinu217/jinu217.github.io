@@ -9,9 +9,9 @@ layout: site
 {% assign has_demo = page.demo | default: '' | strip %}
 {% assign has_paper = page.paper | default: '' | strip %}
 {% assign cover_image = page.cover | default: page.image %}
-<article class="content-page case-study-page">
+<article class="content-page case-study-page project-{{ page.slug }}">
   <header class="case-study-header">
-    <p class="post-date">{{ t.content.case_study_label }} {{ page.year }}</p>
+    <p class="post-date">{{ page.period }} &nbsp; / &nbsp; {{ page.role }}</p>
     {% if cover_image and cover_image != '' and page.show_cover != false %}
       <figure class="case-study-cover">
         <img class="project-hero" src="{{ cover_image | relative_url }}" alt="{{ page.cover_alt | default: page.title }}">
@@ -20,8 +20,9 @@ layout: site
     <h1 class="page-title">{{ page.title }}</h1>
     {% if page.excerpt %}<p class="page-intro">{{ page.excerpt }}</p>{% endif %}
     {% if page.technologies %}<p class="item-tags">{{ page.technologies | join: ', ' }}</p>{% endif %}
-    {% if has_code != '' or has_demo != '' or has_paper != '' %}
+    {% if has_code != '' or has_demo != '' or has_paper != '' or page.pdf_start %}
       <div class="case-study-actions">
+        {% include pdf-links.html project=page %}
         {% if has_code != '' %}<a class="case-study-button primary" href="{{ has_code }}" target="_blank" rel="noopener">{{ t.work.code_label }}</a>{% endif %}
         {% if has_demo != '' %}<a class="case-study-button" href="{{ has_demo }}" target="_blank" rel="noopener">{{ t.work.demo_label }}</a>{% endif %}
         {% if has_paper != '' %}<a class="case-study-button" href="{{ has_paper }}" target="_blank" rel="noopener">{{ t.work.paper_label }}</a>{% endif %}
@@ -29,5 +30,9 @@ layout: site
     {% endif %}
   </header>
   <div class="article-content">{{ content }}</div>
+  <nav class="project-return" aria-label="프로젝트 탐색">
+    <a href="{{ '/work/' | relative_url }}">← 전체 프로젝트</a>
+    <a href="{{ site.author.cv | relative_url }}#page=32" target="_blank" rel="noopener">기술 부록 목차 ↗</a>
+  </nav>
   {% include comments.html %}
 </article>

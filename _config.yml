@@ -1,11 +1,13 @@
 locale: "ko-KR"
 title: "김진우 | 게임 클라이언트 프로그래머"
-description: "Unity·C#과 C++로 게임의 입력, 전투, 진행 시스템을 구현하는 김진우의 이력서와 프로젝트 포트폴리오"
+description: "게임 클라이언트 프로그래머 김진우의 포트폴리오. Unity·C#과 C++로 구현한 전투와 조작, 성능 개선, 출시와 협업 사례를 소개합니다."
 url: "https://jinu217.github.io"
 baseurl: ""
 repository: "jinu217/jinu217.github.io"
 timezone: "Asia/Seoul"
-logo: "/images/projects/knight-only.png"
+logo: "/images/projects/knight-only-title.jpg"
+
+portfolio_pages: 48
 
 template:
   license_year: 2026
@@ -28,7 +30,7 @@ author:
   location: ""
   email: "jinu217@naver.com"
   avatar: ""
-  cv: "/files/kim-jinwoo-portfolio.pdf"
+  cv: "/files/kim-jinwoo-portfolio.pdf?v=1cb5f982"
   github: "https://github.com/jinu217"
   linkedin: ""
   scholar: ""
@@ -43,7 +45,7 @@ languages:
 
 appearance:
   accent_color: "#275b66"
-  recent_items_on_home: 3
+  recent_items_on_home: 4
   background_pattern: "none"
   theme_mode: "auto"
   font_style: "default"

@@ -1,42 +1,52 @@
 ---
 title: "Tishoo"
 type: project
-order: 7
+order: 8
 layout: case-study
 lang: ko
 slug: tishoo
 permalink: /projects/tishoo/
 date: 2025-11-30
 year: 2025
-period: "2025.08–2025.11"
+period: "2025.08–11"
 image: "/images/projects/tishoo.png"
 thumbnail: "/images/projects/tishoo.png"
 cover: "/images/projects/tishoo.png"
-cover_alt: "후기 입력과 데이터베이스 연결을 보여주는 게임 화면"
-thumbnail_alt: "Tishoo 프로젝트 화면"
+cover_alt: "Tishoo의 홈, 모집 중인 프로젝트 목록과 마이페이지 화면"
+thumbnail_alt: "Tishoo 프로젝트 모집과 프로필 화면"
 label: "담당 구현"
 role: "7인 팀 · 단독 개발자"
-technologies: [PHP, JavaScript, MariaDB]
-code: "https://github.com/jinu217/sideproject"
+technologies: [PHP, JavaScript, MySQL, MariaDB]
+code: "https://github.com/jinu217/sideproject/tree/dev"
 demo: ""
-excerpt: "7인 팀의 유일한 개발자로 화면·PHP 서버·DB를 연결하고 클라우드 배포까지 맡았습니다."
-resume_line: "PHP·JavaScript·MariaDB / 단독 개발, 화면·서버·DB·클라우드 배포"
+excerpt: "프로젝트 팀원을 찾는 웹 서비스입니다. 7인 팀의 유일한 개발자로 화면, PHP 서버와 데이터베이스를 연결하고 학교 클라우드 서버에 배포했습니다."
+resume_line: "PHP·JavaScript·MySQL/MariaDB / 프로젝트 모집, 동료 후기와 프로필 점수, 서버 배포"
+pdf_start: 29
+pdf_end: 29
+appendix_start: 48
+appendix_end: 48
 ---
 
 ## 프로젝트와 담당 범위
 
-기업 연계 수업의 과제로 만든 7인 팀(기획 2명, 프로그래머 1명, 디자이너 4명)의 웹 서비스 프로젝트입니다. 유일한 개발자로 화면, PHP 서버 로직, 데이터베이스 연동과 네이버 클라우드 서버 배포를 담당했습니다.
+기업 연계 수업에서 기획자 2명, 디자이너 4명과 협업했습니다. 개발을 혼자 맡아 프로젝트를 찾거나 새로 만드는 화면과 프로필, 동료 후기 기능을 구현했습니다. 사용자와 프로젝트, 참여 정보, 후기 테이블을 설계하고 학교 클라우드 서버에 직접 배포했습니다.
 
-## 후기 데이터 흐름
+## 동료 후기를 프로필에 반영하는 과정
 
-사용자·프로젝트·작성자의 관계를 데이터로 표현하고 후기 입력, 저장, 조회 화면을 연결했습니다. 입력을 검사한 뒤 데이터베이스에 기록하고, 조회 화면에서 후기와 집계 정보를 표시합니다.
+PHP에서 입력값을 쿼리에 바인딩해 후기를 저장합니다. 프로필에서는 후기를 받은 사용자의 ID로 조회하고, 작성자와 프로젝트는 각각의 ID로 연결해 작성자 이름과 프로젝트 제목을 함께 불러옵니다. 후기는 최신순으로 표시합니다.
 
-[후기 입력 코드 보기](https://github.com/jinu217/sideproject/blob/1f6d4e2a5830e17113519ef9419b671a61682c67/page/view/07_03_view.php#L85)
+프로필에는 평균 평점과 함께 4점 이상을 받은 후기의 비율을 표시합니다. 평균이 같아도 후기의 분포에 따라 긍정 비율이 달라집니다.
 
-## 프로필과 공통 화면
+- **5점, 5점, 2점**을 받으면 평균 4.0점이고 세 명 중 두 명이 4점 이상을 줘 긍정 비율은 67%입니다.
+- **4점, 4점, 4점**을 받으면 평균 4.0점이고 세 명 모두 4점 이상을 줘 긍정 비율은 100%입니다.
+- **후기가 없으면** 나눗셈을 건너뛰고 평균 0.0점, 긍정 비율 0%로 표시합니다.
 
-프로필 수정 시 기존 데이터 유무에 따라 갱신 또는 추가하고, 조회 화면에서는 관련 데이터가 없어도 기본 이미지를 표시하도록 했습니다. 공통 레이아웃에서 메뉴와 화면 구조를 관리했습니다.
+프로필 점수는 5점 만점의 평균 평점에 20을 곱해 반올림합니다. 앞의 두 사례는 모두 80점입니다.
 
-[공통 레이아웃 코드 보기](https://github.com/jinu217/sideproject/blob/1f6d4e2a5830e17113519ef9419b671a61682c67/common/layout.php#L1)
+[후기 조회와 집계](https://github.com/jinu217/sideproject/blob/1f6d4e2a5830e17113519ef9419b671a61682c67/page/view/09_view.php#L55-L95) · [프로필 점수 변환](https://github.com/jinu217/sideproject/blob/1f6d4e2a5830e17113519ef9419b671a61682c67/page/view/09_view.php#L145-L147)
 
-이 경험은 게임 외 서비스 개발 사례로 분리했습니다. 자세한 흐름은 [상세 포트폴리오 PDF]({{ '/files/kim-jinwoo-portfolio.pdf' | relative_url }}) 31쪽과 부록 36쪽에 있습니다.
+## 배포와 운영
+
+배포 후 오류가 생기면 화면에서 보낸 값, PHP에서 처리한 값, DB 조회 결과, 서버 상태를 순서대로 확인했습니다. 프로필 정보가 비어 있을 때는 기본 이미지를 표시하도록 했습니다.
+
+2026년 12월 24일 기준 `dev` 브랜치에서 병합을 제외한 30개 커밋 중 제 계정으로 작성한 커밋은 28개(93.3%)입니다.

@@ -1,0 +1,7 @@
+{% assign pdf = site.author.cv | relative_url %}
+{% if include.project.pdf_start %}
+<a class="case-study-button" href="{{ pdf }}#page={{ include.project.pdf_start }}" target="_blank" rel="noopener">PDF 본문 {{ include.project.pdf_start }}{% if include.project.pdf_end != include.project.pdf_start %}–{{ include.project.pdf_end }}{% endif %}쪽 ↗</a>
+{% endif %}
+{% if include.project.appendix_start %}
+<a class="case-study-button" href="{{ pdf }}#page={{ include.project.appendix_start }}" target="_blank" rel="noopener">기술 부록 {{ include.project.appendix_start }}{% if include.project.appendix_end != include.project.appendix_start %}–{{ include.project.appendix_end }}{% endif %}쪽 ↗</a>
+{% endif %}
