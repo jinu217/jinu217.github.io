@@ -38,7 +38,7 @@ code: "https://github.com/jinu217/HK-INDIE-GO/tree/53f5cb878dd81836ab995218db893
 demo: ""
 excerpt: "온라인과 로컬에서 즐기는 윷놀이 게임입니다. PM 겸 프로그래머로 개발자 네 명의 작업을 조율하고, 로비와 경기 화면이 공유할 데이터 구조와 윷 던지기 연출을 설계했습니다."
 featured_summary: "‘개’가 나오면 평평한 면이 두 개 보여야 합니다. 윷 던지기 결과를 먼저 정한 뒤 그에 맞춰 윷 네 개의 궤적과 착지 자세를 계산했습니다."
-resume_line: "Unity·C# / 온라인·로컬 윷놀이 / 개발자 4명의 작업 조율, 공통 데이터 설계, 윷 착지 연출과 팀전 입력"
+resume_line: "Unity·C# / 개발자 4명의 작업 조율, 공통 데이터 설계, 윷 착지 연출과 팀전 입력"
 ---
 
 윷 아레나(Indie Go)는 기획자 2명, 개발자 4명, 디자이너 2명이 함께 만드는 게임입니다. 창업 캠프에서 팀원들과 플레이 가능한 버전을 시연했습니다.
@@ -84,18 +84,20 @@ resume_line: "Unity·C# / 온라인·로컬 윷놀이 / 개발자 4명의 작업
 
 [첫 수정](https://github.com/jinu217/HK-INDIE-GO/blob/7004f77665e279dea249d052c8dc36d6a45cceaa/unity/INDIE-GO/Assets/Scripts/InGame/InGamePieceDebugController.cs#L288-L301) · [현재 참가자의 패드로 던지기 요청](https://github.com/jinu217/HK-INDIE-GO/blob/53f5cb878dd81836ab995218db8935498967a208/unity/INDIE-GO/Assets/Character/Char_Scripts/CharacterPieceInteractionController.cs#L148-L189)
 
-## 입력과 설정을 확인하는 자동 테스트 107개
+## 입력과 설정을 107개 항목으로 나눠 자동 검사했습니다
 {: #input-tests }
 
 <img src="{{ '/images/projects/indie-go-settings.jpg' | relative_url }}" alt="윷 아레나에서 연출 속도와 글자 크기를 조절하는 설정 화면" width="1090" height="688" loading="lazy" decoding="async">
 
 연출 속도를 1배 또는 1.5배로 설정하면 말 이동과 윷 던지기에 함께 적용됩니다. UI 글자 크기는 세 단계로 나누고 설정 화면에서 미리 볼 수 있게 했습니다.
 
-Unity 플레이 모드에서 Input System으로 가상 키보드와 마우스, 패드를 연결해 입력과 설정을 검사했습니다. 아래 자동 테스트 107개는 모두 통과했습니다. 앞서 소개한 3P 차례의 패드 오류는 별도 시나리오로 확인했습니다.
+Unity 플레이 모드에서 Input System의 가상 키보드·마우스·패드로 게임 입력을 재현했습니다. 설정 화면에서는 버튼 이벤트를 직접 실행해 변경 사항과 저장값을 확인했습니다.
 
-- [게임 입력 36개](https://github.com/jinu217/HK-INDIE-GO/blob/53f5cb878dd81836ab995218db8935498967a208/unity/INDIE-GO/Assets/Scripts/Test/GameInputVerification.cs#L114-L216): 패드별 입력 분리와 재연결
-- [설정 화면 38개](https://github.com/jinu217/HK-INDIE-GO/blob/53f5cb878dd81836ab995218db8935498967a208/unity/INDIE-GO/Assets/Scripts/Editor/SettingsUIVerification.cs#L35-L111): 해상도 선택과 적용 전 상태 유지
-- [인게임 설정 33개](https://github.com/jinu217/HK-INDIE-GO/blob/53f5cb878dd81836ab995218db8935498967a208/unity/INDIE-GO/Assets/Scripts/Test/InGameSettingsVerification.cs#L77-L152): 설정 창이 열린 동안 던지기 입력 차단, 글자 크기 즉시 저장
+아래 107개 항목은 모두 통과했습니다. 3P 차례에 1P 패드로 윷이 던져지던 문제는 별도 시나리오로 확인했습니다.
+
+- [게임 입력 36개](https://github.com/jinu217/HK-INDIE-GO/blob/53f5cb878dd81836ab995218db8935498967a208/unity/INDIE-GO/Assets/Scripts/Test/GameInputVerification.cs#L104-L216): 패드별 입력 분리와 재연결
+- [설정 화면 38개](https://github.com/jinu217/HK-INDIE-GO/blob/53f5cb878dd81836ab995218db8935498967a208/unity/INDIE-GO/Assets/Scripts/Editor/SettingsUIVerification.cs#L34-L138): 해상도 선택과 적용 전 상태 유지
+- [인게임 설정 33개](https://github.com/jinu217/HK-INDIE-GO/blob/53f5cb878dd81836ab995218db8935498967a208/unity/INDIE-GO/Assets/Scripts/Test/InGameSettingsVerification.cs#L65-L152): 설정 창이 열린 동안 던지기 입력 차단, 글자 크기 즉시 저장
 
 ## 순위표와 음량 설정
 

@@ -33,7 +33,7 @@ cover_alt: "Knight Only 타이틀 화면"
 thumbnail_alt: "Knight Only 타이틀 화면"
 label: "역할"
 role: "4인 팀 · 프로그래머"
-technologies: [Unity, "C#", Windows, Mac]
+technologies: [Unity, "C#", Windows, macOS]
 code: "https://github.com/jinu217/KO/tree/develop"
 demo: ""
 excerpt: "졸업작품으로 만든 2D 액션 로그라이크입니다. 플레이어 전투와 일반 적 AI, 보스 10종의 초기 동작을 구현하고 씬 전환과 저장·복구를 맡았습니다."
@@ -57,11 +57,11 @@ resume_line: "Unity·C# / 플레이어 전투와 장비, 일반 적 AI와 보스
 ## 방향키 입력이 대시와 넉백에 간섭하지 않도록 한 방법
 {: #dash }
 
-방향키를 누른 채 대시하거나 적에게 맞으면 일반 이동 코드가 대시와 넉백의 속도를 덮어쓸 수 있습니다.
+방향키를 누른 채 대시하거나 적에게 맞았을 때 일반 이동 코드가 대시와 넉백의 속도를 덮어썼습니다.
 
-Input System 콜백에서 점프와 공격을 제한해도 이미 누르고 있던 방향키의 입력값은 남아 있습니다. 그래서 `FixedUpdate`에서 대시나 넉백이 끝날 때까지 일반 이동 계산을 건너뛰도록 했습니다. 대시가 끝나면 저장해 둔 중력 배율도 복원합니다.
+Input System 콜백에서 점프와 공격을 제한해도 이미 누르고 있던 방향키의 입력값은 남았습니다. 그래서 `FixedUpdate`에서 대시나 넉백이 끝날 때까지 일반 이동 계산을 건너뛰도록 했습니다. 대시가 끝나면 저장해 둔 중력 배율도 복원합니다.
 
-[입력 조건](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Player/PlayerController.cs#L950-L963) · [공격 입력](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Player/PlayerController.cs#L1258-L1267) · [물리 갱신](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Player/PlayerController.cs#L2427-L2443)
+[입력 조건](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Player/PlayerController.cs#L936-L963) · [공격 입력](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Player/PlayerController.cs#L1258-L1267) · [물리 갱신](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Player/PlayerController.cs#L2427-L2443)
 
 ### 행동에 따라 입력과 충돌을 제한한 경우
 
@@ -80,7 +80,7 @@ Input System 콜백에서 점프와 공격을 제한해도 이미 누르고 있�
 
 보스가 공격하는 중에도 컴포넌트의 `Update`에서 체력 회복과 필드 만료를 처리합니다. 보스 AI가 먼저 실행되는 프레임에는 AI의 `Tick`에서도 만료 여부를 확인해 방어 효과가 남지 않게 했습니다.
 
-[필드 만료와 복귀 조건](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Enemys/Boss/Stage2/Stage2_MainBossDesireSkill.cs#L101-L135) · [씬에 저장한 설정값](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scenes/Stage2/Stage2-6.unity#L16642-L16661)
+[안전 필드 구현](https://github.com/jinu217/KO/blob/11b936ca037e28c429e15d53e195c67a01cc8188/Assets/Scripts/Enemys/Boss/Stage2/Stage2_MainBossDesireSkill.cs#L83-L126) · [필드 만료와 복귀 조건](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Enemys/Boss/Stage2/Stage2_MainBossDesireSkill.cs#L91-L135) · [씬에 저장한 설정값](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scenes/Stage2/Stage2-6.unity#L16642-L16661)
 
 저는 **보스 10종의 초기 동작**을 구현했습니다. 이후 팀원이 중간 보스와 2~5스테이지 메인 보스의 패턴과 연출을 크게 확장했고, 스킬 실행기는 함께 만들었습니다.
 

@@ -37,7 +37,7 @@ code: "https://github.com/jinu217/app-in-toss/tree/game"
 demo: ""
 excerpt: "전기톱으로 나무를 베고 장비를 강화하는 토스 미니게임입니다. 공격과 과열, 보스 구간, 휴대폰 진동을 구현하고 출시 후에는 장비 강화 수치를 조정했습니다."
 featured_summary: "버튼을 짧게 끊어 눌러도 열이 쌓이도록 기획자와 함께 발열량과 냉각 속도를 조정했습니다. 출시 후에는 과열 한계가 높은 전기톱일수록 강화 보너스도 커지도록 바꿨습니다."
-resume_line: "Unity·C# / 토스 미니게임 출시·운영 / 전기톱 조작, 과열과 장비 강화, 앱인토스 진동 연동"
+resume_line: "Unity·C# / 전기톱 조작과 과열, 장비 강화, 앱인토스 진동 연동과 출시 후 업데이트"
 ---
 
 ## 출시와 운영
@@ -64,7 +64,7 @@ resume_line: "Unity·C# / 토스 미니게임 출시·운영 / 전기톱 조작,
 
 **3.1 × 0.1 × 10 + 1 = 4.1**
 
-10월 28일 버전과 출시 빌드 모두 한 번에 쌓이는 열은 4.1이었습니다. 과열 한계가 20에서 10으로 낮아지면서 한 번의 입력으로 채우는 비율은 **<span class="nowrap">20.5%에서</span>** <span class="nowrap">**41%**로</span> 두 배가 됐습니다.
+10월 28일 버전과 출시 빌드 모두 한 번에 쌓이는 열은 4.1이었습니다. 과열 한계가 20에서 10으로 낮아지면서 한 번의 입력으로 채우는 비율은 <span class="nowrap"><strong>20.5%</strong>에서</span> <span class="nowrap"><strong>41%</strong>로</span> 두 배가 됐습니다.
 
 [수정 전 발열과 냉각](https://github.com/jinu217/app-in-toss/blob/e9e548631bf497d7ac0322c829653008f28af6d9/private/unity-project/Assets/Scripts/ChainSaw_Move.cs#L234-L250) · [10월 28일 조정](https://github.com/jinu217/app-in-toss/commit/363a09da1b28d8dfa3b1567ec63d3dd03fc7825a) · [출시 빌드의 씬 설정](https://github.com/jinu217/app-in-toss/blob/092fb8a831b4d0c242e8dbab3c3706f015f1b316/private/unity-project/Assets/Scenes/Game.unity#L4355-L4365) · [발열 보정과 냉각 코드](https://github.com/jinu217/app-in-toss/blob/092fb8a831b4d0c242e8dbab3c3706f015f1b316/private/unity-project/Assets/Scripts/ChainSaw_Move.cs#L282-L315)
 
