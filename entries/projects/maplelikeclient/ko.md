@@ -1,6 +1,7 @@
 ---
 title: "MapleLikeClient"
 type: project
+order: 5
 layout: case-study
 lang: ko
 slug: maplelikeclient
@@ -13,18 +14,20 @@ thumbnail: "/images/projects/maplelikeclient.png"
 cover: "/images/projects/maplelikeclient.png"
 cover_alt: "발판과 플레이어 이동을 보여주는 게임 화면"
 thumbnail_alt: "MapleLikeClient 프로젝트 화면"
-label: "직접 구현"
+label: "담당 구현"
 role: "개인 프로젝트"
 technologies: [C++, SFML, JSON]
 code: "https://github.com/jinu217/MapleLikeClient"
 demo: ""
-excerpt: "C++·SFML로 2D 액션의 이동·충돌·전투·카메라·레벨 로딩을 직접 구성했습니다."
+excerpt: "C++·SFML로 2D 액션의 이동·충돌·전투·카메라·레벨 로딩을 엔진 없이 만들었습니다."
 resume_line: "C++·SFML / 이동·충돌·입력 보정·전투·카메라·JSON 레벨 로딩"
 ---
 
 ## 프로젝트 개요
 
-C++와 SFML로 만든 2D 액션 개인 프로젝트입니다. `Game`이 입력·업데이트·렌더링을 조율하고, `World`가 환경 객체와 적을 소유하며, `Player`가 이동·충돌·전투를 처리하도록 구성했습니다.
+엔진이 대신 처리해 주던 게임 루프, 충돌, 입력, 데이터 로딩을 이해하려고 C++와 SFML로 만든 2D 액션 개인 프로젝트입니다. AI에게 구동 방식을 설명받고, 코드는 직접 따라 입력하며 익혔습니다.
+
+`Game`이 입력·업데이트·렌더링을 조율하고, `World`가 환경 객체와 적을 소유하며, `Player`가 이동·충돌·전투를 처리하도록 구성했습니다.
 
 ## 단방향 발판의 착지 조건
 
@@ -46,4 +49,4 @@ C++와 SFML로 만든 2D 액션 개인 프로젝트입니다. `Game`이 입력·
 
 [레벨 검증 코드 보기](https://github.com/jinu217/MapleLikeClient/blob/8d23f2d7833fab796f05cebd5a2d8ca4b8c8f66d/MapleLikeClient/LevelLoader.cpp#L14) · [World 구조 보기](https://github.com/jinu217/MapleLikeClient/blob/8d23f2d7833fab796f05cebd5a2d8ca4b8c8f66d/MapleLikeClient/World.cpp#L9)
 
-공격 ID를 이용한 연속 피격 구분, 카메라 추적과 화면 비율 처리도 [전체 포트폴리오 PDF]({{ '/files/kim-jinwoo-portfolio.pdf' | relative_url }}) 24–27쪽과 부록 32쪽에 담았습니다.
+공격 ID를 이용한 연속 피격 구분, 카메라 추적과 화면 비율 처리도 [전체 포트폴리오 PDF]({{ '/files/kim-jinwoo-portfolio.pdf' | relative_url }}) 25–28쪽과 부록 33쪽에 담았습니다.

@@ -1,6 +1,7 @@
 ---
 title: "Indie Go"
 type: project
+order: 3
 layout: case-study
 lang: ko
 slug: indie-go
@@ -13,20 +14,24 @@ thumbnail: "/images/projects/indie-go.png"
 cover: "/images/projects/indie-go.png"
 cover_alt: "로컬 참가와 턴 UI를 보여주는 게임 화면"
 thumbnail_alt: "Indie Go 프로젝트 화면"
-label: "직접 구현"
+label: "담당 구현"
 role: "8인 팀 · PM / 프로그래머"
 technologies: [Unity, C#, UI, Input]
 code: "https://github.com/jinu217/HK-INDIE-GO"
 demo: ""
-excerpt: "윷놀이 게임의 PM 겸 프로그래머로 공통 구조와 UI 전반, 윷 던지기를 구현하고 팀 작업을 통합하고 있습니다."
+excerpt: "윷놀이 게임의 PM 겸 프로그래머로 공통 구조와 UI 전반, 윷 던지기를 맡고 팀 작업을 통합하고 있습니다."
 resume_line: "Unity·C# / 공통 구조·UI 전반·윷 던지기·설정, PM으로 기능 분담과 통합"
 ---
 
 ## 프로젝트와 역할
 
-온라인과 로컬 플레이를 모두 지원하는 윷놀이 게임입니다. 8인 팀(기획 2명, 개발 4명, 디자인 2명)에서 PM 겸 프로그래머를 맡아 지금도 개발하고 있습니다. 초기 프로젝트 구조와 공통 정의, 시작·로비·캐릭터 선택·인게임·종료 화면의 UI, 윷 던지기, 오디오·그래픽·접근성 설정을 구현했습니다.
+온라인과 로컬 플레이를 모두 지원하는 윷놀이 게임입니다. 8인 팀(기획 2명, 개발 4명, 디자인 2명)에서 PM 겸 프로그래머를 맡아 지금도 개발하고 있습니다. 초기 프로젝트 구조와 공통 정의, 시작·로비·캐릭터 선택·인게임·종료 화면의 UI, 윷 던지기, 오디오·그래픽·접근성 설정을 맡았습니다.
 
-스크립트 약 1만 4,600줄 중 약 6,500줄(약 44%)을 작성했고, 커밋은 74개로 팀에서 가장 많습니다(2026-11 기준).
+## AI를 활용한 부분
+
+기능 연결과 검수는 제가, 코드 구현은 주로 AI가 맡았습니다. 다음 담당자에게 넘길 작업 경계도 AI로 문서를 정리해 전달했습니다.
+
+스크립트 약 1만 4,600줄 중 약 6,500줄(약 44%)이 제 커밋이고, 커밋은 74개로 팀에서 가장 많습니다(2026-11 기준). 제 계정의 커밋을 센 값이라 AI가 구현한 코드도 들어 있습니다.
 
 ## 서로 기다리지 않고 동시에 개발하는 구조
 
@@ -34,7 +39,7 @@ resume_line: "Unity·C# / 공통 구조·UI 전반·윷 던지기·설정, PM으
 
 - 개발 초기에 공통 영역을 나누고 보드·규칙·플레이어·턴·윷 결과·시작 설정을 공통 정의 6개로 만들었습니다. [커밋 보기](https://github.com/jinu217/HK-INDIE-GO/commit/8ed3af3)
 - 기능 간 선후 관계를 먼저 정리해 각자 독립적으로 구현하고, develop 기준 기능 브랜치와 PR로 합쳤습니다.
-- 작업 경계는 문서로 넘겼습니다. 팀전 모드에서는 값이 전달되는 경로와 사용 예시를 적고, 어디부터가 인게임 담당의 범위인지 표시했습니다. [커밋 보기](https://github.com/jinu217/HK-INDIE-GO/commit/c7348ba)
+- 작업 경계는 AI로 정리한 문서로 넘겼습니다. 팀전 모드에서는 값이 전달되는 경로와 사용 예시를 적고, 어디부터가 인게임 담당의 범위인지 표시했습니다. [커밋 보기](https://github.com/jinu217/HK-INDIE-GO/commit/c7348ba)
 
 ## 결과를 먼저 정하는 윷 던지기
 
@@ -58,4 +63,4 @@ resume_line: "Unity·C# / 공통 구조·UI 전반·윷 던지기·설정, PM으
 
 [턴 UI 코드 보기](https://github.com/jinu217/HK-INDIE-GO/blob/e3a8a29c43fb40c2e26f28d65adb32cd851e0859/unity/INDIE-GO/Assets/Scripts/UI/InGameUIManager.cs#L53)
 
-자세한 내용은 [포트폴리오 PDF]({{ '/files/kim-jinwoo-portfolio.pdf' | relative_url }}) 18–23쪽, 오디오 채널 규칙은 35쪽에 정리했습니다.
+자세한 내용은 [포트폴리오 PDF]({{ '/files/kim-jinwoo-portfolio.pdf' | relative_url }}) 19–24쪽, 오디오 채널 규칙은 36쪽에 정리했습니다.

@@ -1,6 +1,7 @@
 ---
 title: "컴공과 키우기"
 type: project
+order: 6
 layout: case-study
 lang: ko
 slug: computer-science-growth
@@ -13,7 +14,7 @@ thumbnail: "/images/projects/computer-science-growth.png"
 cover: "/images/projects/computer-science-growth.png"
 cover_alt: "보스의 부채꼴 탄막을 보여주는 게임 화면"
 thumbnail_alt: "컴공과 키우기 프로젝트 화면"
-label: "직접 구현"
+label: "담당 구현"
 role: "7인 팀 · PM / 프로그래머"
 technologies: [Unity, C#, ScriptableObject]
 code: "https://github.com/jinu217/MiniGame_2025_2/tree/dev"
@@ -40,4 +41,4 @@ resume_line: "Unity·C# / 보스 전투·PM·통합, Android APK 학교 축제 �
 
 [탄막 패턴 코드 보기](https://github.com/jinu217/MiniGame_2025_2/blob/c27a1250ea92c0ba11b0a28b70a47c4098bfa146/Assets/Scripts/Boss/Boss_Stage2.cs#L41)
 
-관련 설명은 [상세 포트폴리오 PDF]({{ '/files/kim-jinwoo-portfolio.pdf' | relative_url }}) 29쪽과 부록 33쪽에 있습니다.
+관련 설명은 [상세 포트폴리오 PDF]({{ '/files/kim-jinwoo-portfolio.pdf' | relative_url }}) 30쪽과 부록 34쪽에 있습니다.

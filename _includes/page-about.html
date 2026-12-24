@@ -7,9 +7,11 @@
 
   <div class="article-content">
     {% for section in t.about_page.sections %}
-      <section class="about-section">
+      <section class="about-section"{% if section.id %} id="{{ section.id }}"{% endif %}>
         <h2>{{ section.title }}</h2>
         {% for paragraph in section.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
+        {% if section.steps %}<ol class="about-steps">{% for step in section.steps %}<li>{{ step }}</li>{% endfor %}</ol>{% endif %}
+        {% for paragraph in section.notes %}<p>{{ paragraph }}</p>{% endfor %}
       </section>
     {% endfor %}
   </div>
