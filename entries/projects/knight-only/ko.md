@@ -4,8 +4,8 @@ type: project
 order: 1
 featured: true
 featured_type: "2D 액션 로그라이크"
-case_id: save-recovery
-case_label: "저장 실패와 복구"
+case_id: combat-hit
+case_label: "일반 공격의 피해 판정"
 pdf_start: 5
 pdf_end: 10
 appendix_start: 34
@@ -13,6 +13,12 @@ appendix_end: 36
 layout: case-study
 lang: ko
 slug: knight-only
+commit_record: { date: "2026.12.24", branch: "develop", mine: 128, total: 503, ai: true }
+case_sections:
+  - { id: combat-hit, label: "공격 판정" }
+  - { id: dash, label: "대시와 넉백" }
+  - { id: boss-field, label: "보스 행동" }
+  - { id: save-recovery, label: "저장과 복구" }
 permalink: /projects/knight-only/
 date: 2025-12-01
 year: 2025
@@ -27,17 +33,66 @@ role: "4인 팀 · 프로그래머"
 technologies: [Unity, "C#", Input System]
 code: "https://github.com/jinu217/KO/tree/develop"
 demo: ""
-excerpt: "2D 액션 로그라이크 졸업작품에서 플레이어 전투와 적 AI, 보스 패턴을 구현하고 씬 전환과 저장·복구를 연결했습니다."
-featured_summary: "저장에 실패하면 씬 이동을 취소하고 이전 위치 정보를 복원합니다. 파일 손상을 모사한 저장·복구 검사 21개를 통과했습니다."
-resume_line: "Unity·C# / 전투 판정, 보스 패턴, 씬 전환과 저장 복구"
+excerpt: "졸업작품으로 만드는 2D 액션 로그라이크입니다. 플레이어 전투와 적 AI, 보스의 초기 패턴을 구현하고 씬 전환과 저장·복구를 맡았습니다."
+featured_summary: "플레이어의 이동과 전투, 장비 교체를 맡았습니다. 여러 적을 한 번에 공격할 때도 같은 적에게는 피해를 한 번만 주도록 했습니다."
+resume_line: "Unity·C# / 플레이어 전투와 장비, 적 AI와 보스 패턴, 씬 전환과 저장·복구"
 ---
 
-프로그래머 3명과 디자이너 1명이 2025년 12월에 기획을 시작해 2026년 4월부터 개발하고 있습니다. 저는 플레이어가 적을 만나 싸우고, 장비를 바꾸고, 다음 스테이지로 넘어가는 과정을 맡았습니다.
+프로그래머 3명과 디자이너 1명이 2025년 12월에 기획을 시작해 2026년 4월부터 개발하고 있습니다. 저는 플레이어가 적과 싸우고 장비를 바꾼 뒤 다음 스테이지로 넘어가는 과정을 맡았습니다.
+
+## 한 번의 공격으로 여러 적을 맞힐 때
+{: #combat-hit }
+
+![숲 스테이지에서 기사가 적을 공격하는 장면]({{ '/images/projects/knight-only.jpg' | relative_url }})
+
+공격 범위 안의 충돌체를 하나씩 처리하다 보니 충돌체가 여러 개인 적은 한 번만 공격해도 피해를 여러 번 받았습니다.
+
+일반 공격마다 **이미 맞은 적의 ID**를 `HashSet`에 기록하도록 바꿨습니다. 각 충돌체의 상위 객체에서 `IDamageable`을 찾아 대상 ID를 넣고, 중복으로 `Add`가 실패하면 건너뜁니다. 다음 공격 때는 집합을 새로 만들어 같은 적을 다시 맞힐 수 있습니다.
+
+[공격 대상 중복 제거 코드](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Player/PlayerController.cs#L1576-L1609)
+
+## 방향키를 누른 채 대시하면
+{: #dash }
+
+방향키를 누른 채 대시하거나 적에게 맞으면 움직임이 어색했습니다. 일반 이동 코드가 대시와 넉백의 속도를 덮어쓰고 있었습니다.
+
+입력 콜백에서 현재 행동에 따라 점프와 공격을 제한했습니다. 이미 누르고 있는 방향키도 영향을 주기 때문에 `FixedUpdate`에서는 대시와 넉백이 끝날 때까지 일반 이동을 건너뜁니다. 대시가 끝나면 저장해 둔 중력 배율을 복원합니다.
+
+[입력 조건](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Player/PlayerController.cs#L950-L963) · [공격 입력](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Player/PlayerController.cs#L1258-L1267) · [물리 갱신](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Player/PlayerController.cs#L2435-L2443)
+
+[튜토리얼 16단계](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Tutorial/TutorialManager.cs#L80-L110)에서는 현재 단계에 맞춰 대시·공격·인벤토리 사용을 허용합니다. 하향 점프 때는 시작 발판과의 충돌만 껐다가 몸체가 발판 아래로 내려가면 다시 켭니다.
+
+## 보스가 안전 필드 밖으로 나갔을 때
+{: #boss-field }
+
+![2스테이지 메인 보스가 안전 필드를 펼친 장면]({{ '/images/projects/knight-only-boss2.jpg' | relative_url }})
+
+제가 구현한 2스테이지 보스의 안전 필드는 18초 동안 유지됩니다. 필드 안에서 보스는 피해를 40% 덜 받고 4.5초마다 최대 체력의 1%를 회복합니다. 필드 밖에 머문 지 4.5초가 지나면 복귀 공격을 시도하고, 8초가 되면 공격이나 스턴보다 강제 복귀를 우선합니다.
+
+보스가 공격하는 중에도 컴포넌트의 `Update`에서 체력 회복과 필드 만료를 처리합니다. 보스 AI가 먼저 실행되는 프레임에는 AI의 `Tick`에서도 만료 여부를 확인해 방어 효과가 남지 않게 했습니다.
+
+[필드 만료와 복귀 조건](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Enemys/Boss/Stage2/Stage2_MainBossDesireSkill.cs#L101-L135) · [씬에 저장한 설정값](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scenes/Stage2/Stage2-6.unity#L16642-L16661)
+
+저는 **보스 10종의 초기 동작**을 구현했습니다. 이후 팀원이 중간 보스와 2~5스테이지 메인 보스의 패턴과 연출을 크게 확장했고, 스킬 실행기는 함께 만들었습니다.
+
+일반 적이 플레이어를 발견하고 추격하는 행동도 맡았습니다. 중간 보스가 무기를 들어 올릴 때는 몸통과 무기 끝 사이에 공격 판정이 비는 구간을 보완했습니다.
+
+[4스테이지 초기 구현](https://github.com/jinu217/KO/commit/2dd94a9f4db54606e2ff32324687a6f0e01d9e4d) · [5스테이지 초기 구현](https://github.com/jinu217/KO/commit/11b936ca037e28c429e15d53e195c67a01cc8188) · [팀원의 후속 작업](https://github.com/jinu217/KO/commit/cdfb1e213124bc064c0c6080916b5bbe2412354b) · [일반 적](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Enemys/Enemy/EnemyController.cs) · [근접 공격 범위](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Enemys/Boss/Common/MidBossController.cs#L56-L91)
+
+## BPM과 장비에 따른 능력치 계산
+
+팀원이 만든 BPM·SP·명상 시스템에 구간별 배율과 탈진, 공격 적중 시 SP 수급을 추가했습니다. 공격이나 대시로 BPM이 오르고 명상으로 낮아질 때마다 기본 능력치를 바꾸면 배율이 겹칠 수 있습니다. 기본값은 유지하고 행동 시점에 현재 구간의 배율을 곱합니다.
+
+[기존 동작](https://github.com/jinu217/KO/blob/6297c5cd41caa7df5b888c55099f5849f25a747b/Assets/Scripts/Player/PlayerStatus.cs#L60-L115) · [배율과 탈진 추가](https://github.com/jinu217/KO/commit/f047849350633b20346eebcb4f2eb10cfb1b4c9d) · [구간별 배율 계산](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Player/PlayerStatus.cs#L128-L181)
+
+![Knight Only의 NPC 장비 상점]({{ '/images/projects/knight-only-shop.jpg' | relative_url }})
+
+장비를 바꿀 때도 기본 능력치에서 효과를 다시 계산합니다. 장비 상점과 대장간, 버프 상점이 공통으로 쓰는 기능은 `NPCShopBase`에 모았습니다.
 
 ## 저장에 실패하면 현재 씬에서 다시 움직이도록
 {: #save-recovery }
 
-출구를 통과할 때 다음 씬 이름은 영구 데이터에, 진입 위치 ID는 회차 데이터에 기록합니다. 팀원이 두 데이터를 분리한 구조에서 한쪽만 되돌리면 다른 씬의 진입 위치를 참조할 수 있었습니다.
+팀원이 설계한 저장 구조에서는 출구를 통과할 때 다음 씬 이름을 영구 데이터에, 진입 위치 ID를 회차 데이터에 기록합니다. 저장에 실패해 한쪽만 되돌리면 다른 씬의 진입 위치를 참조할 수 있었습니다.
 
 저장이 필요한 출구에서는 두 값을 함께 보관하고, 저장에 성공한 뒤에만 다음 씬을 비동기로 불러옵니다. **실패하면 두 값을 원래대로 돌리고 전환을 취소합니다.** 로딩 패널을 닫고 입력과 게임 시간, 오디오를 복원해 플레이어가 출구로 다시 들어갈 수 있게 했습니다.
 
@@ -47,7 +102,7 @@ resume_line: "Unity·C# / 전투 판정, 보스 패턴, 씬 전환과 저장 복
 
 팀원이 만든 초기 버전은 파일 하나를 덮어썼습니다. 저는 새 데이터를 임시 파일에 먼저 쓰고, 기존 파일을 정상적으로 읽을 수 있을 때만 백업하도록 바꿨습니다. 손상된 데이터로 정상 백업을 덮어쓰는 일을 막기 위해서입니다.
 
-Unity 6000.3.28f1 임시 프로젝트에서 코인을 10개, 20개 순서로 저장한 뒤 파일 상태를 바꿨습니다. 파일 잘림, 빈 파일, 깨진 문자열, 빈 JSON 객체 등을 포함해 **저장·복구 검사 21개를 모두 통과했습니다.**
+Unity 6000.3.28f1 임시 프로젝트에서 코인을 10개, 20개 순서로 저장했습니다. 파일을 일부 잘라 내거나 비우고, 깨진 문자열이나 빈 JSON 객체도 넣어 봤습니다. 이런 경우를 포함해 **저장·복구 검사 21개를 모두 통과했습니다.**
 
 - 임시 파일만 절반 남았을 때는 정상 저장본에서 코인 20개를 읽었습니다.
 - 본 파일이 손상되거나 사라졌을 때는 직전 백업에서 코인 10개를 되찾았습니다.
@@ -55,46 +110,6 @@ Unity 6000.3.28f1 임시 프로젝트에서 코인을 10개, 20개 순서로 저
 
 [저장과 백업 복구 코드](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Save/Manager/SaveSystem.cs#L85-L153) · [저장 안정화 커밋](https://github.com/jinu217/KO/commit/c9a3fb6d8663dc2c5f98b7377ab852be6515d0fb)
 
-## 대시와 넉백 중에 속도를 지키는 두 단계
-
-![숲 스테이지에서 기사가 적을 공격하는 장면]({{ '/images/projects/knight-only.jpg' | relative_url }})
-
-방향키를 누른 채 대시하거나 피격되면 일반 이동 코드가 속도를 덮어써 움직임이 어색해졌습니다. 입력 콜백에서 현재 행동에 따라 점프와 공격을 제한하고, `FixedUpdate`에서도 대시와 넉백 중에는 일반 이동을 건너뛰게 했습니다. 이렇게 하면 이미 눌러 둔 방향키도 속도를 바꾸지 못합니다. 대시가 끝나면 저장해 둔 중력 배율을 복원합니다.
-
-[입력 조건](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Player/PlayerController.cs#L950-L963) · [공격 입력](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Player/PlayerController.cs#L1258-L1267) · [물리 갱신](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Player/PlayerController.cs#L2435-L2443)
-
-## 한 번의 공격으로 같은 적이 여러 번 맞는 문제
-
-물리 질의가 충돌체마다 결과를 돌려줘 여러 충돌체를 가진 적은 피해도 여러 번 받았습니다. 각 충돌체의 상위 `IDamageable`을 찾아 대상 ID를 `HashSet`에 넣고, `Add`가 실패하면 건너뜁니다. 일반 공격 판정마다 집합을 새로 만들어 여러 적을 동시에 맞히면서도 각 적에게는 한 번만 피해를 줍니다.
-
-[공격 대상 중복 제거 코드](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Player/PlayerController.cs#L1576-L1609)
-
-## 보스가 안전 필드 밖으로 나갔을 때
-
-![2스테이지 메인 보스가 안전 필드를 펼친 장면]({{ '/images/projects/knight-only-boss2.jpg' | relative_url }})
-
-제가 구현한 2스테이지 보스의 안전 필드는 18초 동안 유지됩니다. 안에서는 받는 피해가 40% 줄고 4.5초마다 최대 체력의 1%를 회복합니다. 밖에 머문 지 4.5초가 되면 복귀 공격을 시도하고, 8초가 되면 공격이나 스턴보다 강제 복귀를 우선합니다.
-
-공격 중에도 회복과 필드 만료를 처리하도록 컴포넌트의 `Update`에서 시간을 확인합니다. 보스 AI가 먼저 실행되는 프레임에는 AI의 `Tick`에서도 만료를 확인해 방어 효과가 남지 않게 했습니다.
-
-[필드 만료와 복귀 조건](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Enemys/Boss/Stage2/Stage2_MainBossDesireSkill.cs#L101-L135) · [씬에 저장한 설정값](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scenes/Stage2/Stage2-6.unity#L16642-L16661)
-
-**보스 10종의 초기 동작을 구현했습니다.** 이후 팀원이 중간 보스와 2~5스테이지 메인 보스의 패턴과 연출을 크게 확장했습니다. 스킬 실행기는 함께 만들었습니다. 일반 적의 탐지와 추격을 구현하고, 중간 보스가 무기를 들어 올릴 때 몸통과 무기 끝 사이에 생기는 공격 판정의 빈틈도 보완했습니다.
-
-[4스테이지 초기 구현](https://github.com/jinu217/KO/commit/2dd94a9f4db54606e2ff32324687a6f0e01d9e4d) · [5스테이지 초기 구현](https://github.com/jinu217/KO/commit/11b936ca037e28c429e15d53e195c67a01cc8188) · [팀원의 후속 작업](https://github.com/jinu217/KO/commit/cdfb1e213124bc064c0c6080916b5bbe2412354b) · [일반 적](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Enemys/Enemy/EnemyController.cs) · [근접 공격 범위](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Enemys/Boss/Common/MidBossController.cs#L56-L91)
-
-## BPM과 장비 효과가 누적되지 않도록
-
-팀원이 만든 BPM·SP·명상 시스템에 구간별 배율과 탈진, 공격 적중 시 SP 수급을 추가했습니다. 공격이나 대시로 BPM이 오르고 명상으로 낮아질 때마다 기본 능력치를 바꾸면 배율이 겹칠 수 있습니다. 기본값은 유지하고 행동 시점에 현재 구간의 배율을 곱합니다.
-
-[기존 동작](https://github.com/jinu217/KO/blob/6297c5cd41caa7df5b888c55099f5849f25a747b/Assets/Scripts/Player/PlayerStatus.cs#L60-L115) · [배율과 탈진 추가](https://github.com/jinu217/KO/commit/f047849350633b20346eebcb4f2eb10cfb1b4c9d) · [구간별 배율 계산](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Player/PlayerStatus.cs#L128-L181)
-
-![Knight Only의 NPC 장비 상점]({{ '/images/projects/knight-only-shop.jpg' | relative_url }})
-
-장비 교체 시에도 기본 능력치에서 효과를 다시 계산합니다. 장비·대장간·버프 상점이 공통으로 쓰는 기능은 `NPCShopBase`에 모았습니다. [튜토리얼 16단계](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Tutorial/TutorialManager.cs#L80-L110)에서는 현재 단계에 맞춰 대시·공격·인벤토리 사용을 허용합니다. 하향 점프 때는 시작 발판과의 충돌만 껐다가 몸체가 발판 아래로 내려가면 다시 켭니다.
-
 ## 협업 기록
 
 팀원이 함께 수정하는 [핵심 스크립트 7개의 한국어 설명](https://github.com/jinu217/KO/commit/3104419e9b47690530ac1ca13dc079c929bb1d7e)을 보강하고 [적의 중복 공격 타이머](https://github.com/jinu217/KO/commit/f4dd4dd9516c26c8bdc767ce69b738ce39ed1241)를 정리했습니다.
-
-2026년 12월 24일 기준 `develop`에서 병합을 제외한 커밋 503개 중 128개(25.4%)를 제 계정으로 작성했습니다. AI와 구현한 코드도 포함하며, 설계와 기능 연결, 플레이 검수는 제가 맡았습니다.

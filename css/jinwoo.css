@@ -138,13 +138,14 @@ body { letter-spacing: -.025em; }
 .article-content { line-height: 1.8; }
 .article-content h2 { letter-spacing: -.04em; scroll-margin-top: 24px; }
 .article-content a, .section-deck a { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); text-underline-offset: 4px; }
-.article-content ul, .about-steps { padding-left: 22px; }
+.article-content ul { padding-left: 22px; }
 .article-content li { margin-bottom: 8px; }
 .article-content li::marker { color: var(--accent); }
 .article-content code { font-family: var(--mono); word-break: break-word; font-size: .84em; }
 .article-content table { width: 100%; border-collapse: collapse; margin: 20px 0; }
 .article-content th, .article-content td { border-bottom: 1px solid var(--border); padding: 11px 9px; text-align: left; vertical-align: top; }
 .about-section { scroll-margin-top: 22px; }
+.about-example { font-size: 15px; font-weight: 600; }
 .page-count { font-family: var(--sans); letter-spacing: 0; }
 .item-list { background: transparent; }
 .item-list .item { grid-template-columns: 235px 1fr; padding-inline: 0; margin: 0; box-shadow: inset 0 1px var(--border); }

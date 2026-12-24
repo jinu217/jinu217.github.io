@@ -28,8 +28,23 @@ layout: site
         {% if has_paper != '' %}<a class="case-study-button" href="{{ has_paper }}" target="_blank" rel="noopener">{{ t.work.paper_label }}</a>{% endif %}
       </div>
     {% endif %}
+    {% if page.case_sections %}
+    <nav class="case-sections" aria-label="주요 개발 사례">
+      {% for section in page.case_sections %}
+      <a href="#{{ section.id }}">{{ section.label }} <span aria-hidden="true">↓</span></a>
+      {% endfor %}
+    </nav>
+    {% endif %}
   </header>
   <div class="article-content">{{ content }}</div>
+  {% if page.commit_record %}
+  {% assign record = page.commit_record %}
+  {% assign share = record.mine | times: 100.0 | divided_by: record.total | round: 1 %}
+  <aside class="commit-record" aria-label="커밋 기록">
+    <strong>제 계정 커밋 {{ record.mine }}개 / {{ record.total }}개 ({{ share }}%)</strong>
+    <span>{{ record.date }} 기준 · {{ record.branch }} · 병합 제외{% if record.ai %} <span class="commit-ai">AI로 구현한 코드 포함</span>{% endif %}</span>
+  </aside>
+  {% endif %}
   <nav class="project-return" aria-label="프로젝트 탐색">
     <a href="{{ '/work/' | relative_url }}">← 전체 프로젝트</a>
     <a href="{{ site.author.cv | relative_url }}#page=32" target="_blank" rel="noopener">기술 부록 목차 ↗</a>

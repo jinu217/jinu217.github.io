@@ -60,6 +60,39 @@
   margin-top: 18px;
 }
 
+.case-sections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  margin-top: 18px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.case-sections a { padding-block: 6px; }
+.case-sections a span { margin-left: 3px; }
+
+.commit-record {
+  max-width: 720px;
+  margin: 40px auto 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--fg-soft);
+}
+
+.commit-record > span { display: block; color: var(--muted); }
+.commit-ai::before { content: "· "; }
+@media (max-width: 480px) {
+  .case-sections:has(a:nth-child(4)) {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .commit-ai { display: block; }
+  .commit-ai::before { content: none; }
+}
+
 .case-study-button {
   display: inline-flex;
   align-items: center;
@@ -120,6 +153,18 @@
 
 .case-study-page .article-content p {
   margin-bottom: 20px;
+}
+
+.case-study-page .article-content table {
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+
+.case-study-page .article-content th { background: var(--tint); }
+.case-study-page .article-content table :is(th, td):not(:first-child) {
+  white-space: nowrap;
+  text-align: right;
 }
 
 .case-study-page .article-content img {
@@ -189,6 +234,10 @@
 }
 
 @media (max-width: 760px) {
+  .case-sections { gap: 0 14px; }
+  .case-study-page .article-content table { font-size: 14px; }
+  .case-study-page .article-content :is(th, td) { padding: 9px 5px; }
+
   .case-study-cover {
     padding: 12px;
     margin-bottom: 22px;
