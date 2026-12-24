@@ -8,6 +8,7 @@ slug: tishoo
 commit_record: { date: "2026.12.24", branch: "dev", mine: 28, total: 30 }
 permalink: /projects/tishoo/
 date: 2025-11-30
+last_modified_at: 2026-12-25
 year: 2025
 period: "2025.08–11"
 image: "/images/projects/tishoo.png"

@@ -200,6 +200,12 @@
 }
 
 .case-study-page .article-content th { background: var(--tint); }
+.case-study-page .target-count::after { content: " ·"; }
+@media (max-width: 389px) {
+  .case-study-page .target-count { display: block; font-size: .9em; color: var(--muted); }
+  .case-study-page .target-count::after { content: none; }
+  .case-study-page .article-content td { vertical-align: middle; }
+}
 .case-study-page .article-content table :is(th, td):not(:first-child) {
   white-space: nowrap;
   text-align: right;

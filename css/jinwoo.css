@@ -64,6 +64,7 @@ body { letter-spacing: -.025em; }
 .hero-lead { font-size: clamp(17px, 1.65vw, 21px); line-height: 1.58; color: var(--fg-soft); margin-bottom: 16px; }
 .hero-facts { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-bottom: 22px; font-size: 14px; color: var(--muted); }
 .hero-facts a { font-weight: 600; }
+.hero-facts .graduation::before { content: "· "; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 9px; }
 .hero-actions a {
   display: inline-flex;
@@ -242,6 +243,8 @@ body { letter-spacing: -.025em; }
   .page-heading { align-items: flex-start; flex-direction: column; gap: 10px; margin-bottom: 12px; }
 }
 @media (max-width: 365px) {
+  .hero-facts .graduation { display: block; }
+  .hero-facts .graduation::before { content: none; }
   .history-row {
     grid-template-columns: 1fr 16px;
     grid-template-areas: "date arrow" "role arrow" "project arrow";

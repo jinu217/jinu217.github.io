@@ -11,6 +11,7 @@ case_sections:
   - { id: attack-id, label: "공격 판정" }
 permalink: /projects/maplelikeclient/
 date: 2026-08-01
+last_modified_at: 2026-12-25
 year: 2026
 period: "2026.07–08"
 image: "/images/projects/maplelikeclient.png"
@@ -25,7 +26,7 @@ role: "개인 프로젝트"
 technologies: [C++, SFML, JSON]
 code: "https://github.com/jinu217/MapleLikeClient"
 demo: ""
-excerpt: "C++와 SFML로 2D 액션 게임을 만들며 게임 루프를 익혔습니다. 발판에 착지하기 직전이나 발판 끝을 막 벗어난 직후에 점프 키를 눌러도 캐릭터가 뛰도록 했습니다."
+excerpt: "C++와 SFML로 2D 액션 게임을 만들며 게임 루프를 익혔습니다. 착지 직전이나 발판을 벗어난 직후에 누른 점프 키도 인식하도록 했습니다."
 resume_line: "C++·SFML / 게임 루프, 발판 충돌과 점프 입력, 공격 판정, JSON 레벨 로딩"
 pdf_start: 24
 pdf_end: 25
@@ -57,14 +58,14 @@ Unity에서 점프 키를 누른 뒤 캐릭터가 발판을 딛고 뛰어오르�
 ## 점프 키를 조금 일찍 누르거나 늦게 누르면
 {: #jump-input }
 
-착지하기 직전에도, 발판을 막 벗어났을 때도 캐릭터는 공중에 있습니다. 발이 땅에 닿아 있을 때만 점프를 허용하면 두 경우 모두 키를 눌러도 반응이 없습니다.
+지상에서 한 번, 공중에서 한 번 뛸 수 있습니다. 점프 키를 조금 일찍 누르거나 늦게 눌러도 의도한 대로 뛸 수 있도록 입력 시점과 남은 점프 횟수를 함께 확인합니다.
 
-- **착지 직전**에 키를 누르면 점프 버퍼에 입력을 잠시 저장했다가 발이 땅에 닿는 순간 점프합니다.
-- **발판을 벗어난 직후**에는 코요테 타임을 두어 잠시 지상 점프를 허용합니다. 이 시간이 지나면 점프를 한 번 쓴 것으로 계산합니다.
+- **착지 직전**에도 공중 점프가 남아 있으면 키를 누르는 즉시 뜁니다. 두 번 모두 썼다면 입력을 점프 버퍼에 최대 <span class="nowrap">0.12초</span> 동안 저장합니다. 그 안에 착지하면 바로 다시 뜁니다.
+- **발판을 벗어난 직후**에는 <span class="nowrap">0.1초</span> 동안 지상 점프를 허용합니다. 이 시간(코요테 타임)이 지나면 지상 점프를 한 번 쓴 것으로 계산합니다.
 
 점프하는 순간 두 타이머를 초기화하고 점프 횟수를 올립니다. 사다리나 로프를 탈 때는 횟수도 함께 초기화합니다. 가변 점프를 적용해 점프 키를 일찍 떼면 상승 속도가 줄어 캐릭터가 더 낮게 뜁니다.
 
-[점프 처리](https://github.com/jinu217/MapleLikeClient/blob/8d23f2d7833fab796f05cebd5a2d8ca4b8c8f66d/MapleLikeClient/Player.cpp) · [등반 상태 전환](https://github.com/jinu217/MapleLikeClient/blob/8d23f2d7833fab796f05cebd5a2d8ca4b8c8f66d/MapleLikeClient/Player.cpp#L278-L313)
+[공중 점프와 코요테 타임](https://github.com/jinu217/MapleLikeClient/blob/8d23f2d7833fab796f05cebd5a2d8ca4b8c8f66d/MapleLikeClient/Player.cpp#L378-L411) · [착지 직후 점프](https://github.com/jinu217/MapleLikeClient/blob/8d23f2d7833fab796f05cebd5a2d8ca4b8c8f66d/MapleLikeClient/Player.cpp#L70-L76) · [점프 횟수와 시간 설정](https://github.com/jinu217/MapleLikeClient/blob/8d23f2d7833fab796f05cebd5a2d8ca4b8c8f66d/MapleLikeClient/Player.h#L91-L106) · [등반 상태 전환](https://github.com/jinu217/MapleLikeClient/blob/8d23f2d7833fab796f05cebd5a2d8ca4b8c8f66d/MapleLikeClient/Player.cpp#L278-L313)
 
 <div class="case-back"><a href="#case-index">사례 목차로 ↑</a></div>
 

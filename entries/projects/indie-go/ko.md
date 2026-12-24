@@ -21,6 +21,7 @@ case_sections:
   - { id: input-tests, label: "자동 테스트" }
 permalink: /projects/indie-go/
 date: 2026-04-01
+last_modified_at: 2026-12-25
 year: 2026
 period: "2026.04–진행 중"
 image: "/images/projects/indie-go.jpg"

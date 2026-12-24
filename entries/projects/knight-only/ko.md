@@ -21,6 +21,7 @@ case_sections:
   - { id: save-recovery, label: "저장과 복구" }
 permalink: /projects/knight-only/
 date: 2025-12-01
+last_modified_at: 2026-12-25
 year: 2025
 period: "2025.12–2026.11"
 image: "/images/projects/knight-only-title.jpg"
@@ -116,7 +117,7 @@ Unity 6000.3.28f1 임시 프로젝트에서 코인을 10개, 20개 순서로 저
 
 - 임시 파일을 쓰다가 끊겼을 때는 본 파일에서 코인 20개를 읽었습니다.
 - 본 파일이 손상되거나 사라졌을 때는 직전 백업에서 코인 10개를 되찾았습니다.
-- 두 파일이 모두 손상됐을 때는 오류를 내지 않고 `null`을 반환했습니다. 정상 백업이 없으면 복구할 수 없습니다.
+- 본 파일과 백업을 모두 읽을 수 없을 때는 예외 없이 `null`을 반환했습니다. 정상 백업이 없으면 복구할 수 없습니다.
 
 [저장과 백업 복구 코드](https://github.com/jinu217/KO/blob/dcb3c48c4328ce76ca9881230722f3de9f0224cd/Assets/Scripts/Save/Manager/SaveSystem.cs#L85-L153) · [저장 안정화 커밋](https://github.com/jinu217/KO/commit/c9a3fb6d8663dc2c5f98b7377ab852be6515d0fb)
 

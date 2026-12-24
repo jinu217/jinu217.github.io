@@ -8,6 +8,7 @@ slug: computer-science-growth
 commit_record: { date: "2026.12.24", branch: "dev", mine: 42, total: 122 }
 permalink: /projects/computer-science-growth/
 date: 2025-11-15
+last_modified_at: 2026-12-25
 year: 2025
 period: "2025.08–11"
 image: "/images/projects/computer-science-growth.png"

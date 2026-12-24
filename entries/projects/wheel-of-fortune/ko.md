@@ -8,6 +8,7 @@ slug: wheel-of-fortune
 commit_record: { date: "2026.12.24", branch: "dev", mine: 11, total: 15, ai: true }
 permalink: /projects/wheel-of-fortune/
 date: 2026-08-01
+last_modified_at: 2026-12-25
 year: 2026
 period: "2026.08 · 24시간"
 image: "/images/projects/wheel-of-fortune.png"

@@ -12,10 +12,9 @@
   {% include site-assets.html %}
   {% seo %}
   {% feed_meta %}
-  {% assign share_image = page.image | default: site.logo %}
-  {% if share_image and share_image != '' %}
-  <meta property="og:image" content="{{ share_image | absolute_url }}">
-  <meta name="twitter:image" content="{{ share_image | absolute_url }}">
+  {% if page.image == nil and site.logo and site.logo != '' %}
+  <meta property="og:image" content="{{ site.logo | absolute_url }}">
+  <meta name="twitter:image" content="{{ site.logo | absolute_url }}">
   {% endif %}
   {% unless page.no_alternates %}{% include head-alternates.html current_lang=current_lang %}{% endunless %}
   {% if site.analytics.plausible_domain and site.analytics.plausible_domain != '' %}
