@@ -145,7 +145,6 @@ body { letter-spacing: -.025em; }
 .article-content table { width: 100%; border-collapse: collapse; margin: 20px 0; }
 .article-content th, .article-content td { border-bottom: 1px solid var(--border); padding: 11px 9px; text-align: left; vertical-align: top; }
 .about-section { scroll-margin-top: 22px; }
-.about-example { font-size: 15px; font-weight: 600; }
 .page-count { font-family: var(--sans); letter-spacing: 0; }
 .item-list { background: transparent; }
 .item-list .item { grid-template-columns: 235px 1fr; padding-inline: 0; margin: 0; box-shadow: inset 0 1px var(--border); }

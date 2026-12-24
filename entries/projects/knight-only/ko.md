@@ -22,7 +22,7 @@ case_sections:
 permalink: /projects/knight-only/
 date: 2025-12-01
 year: 2025
-period: "2025.12–진행 중"
+period: "2025.12–2026.11.19"
 image: "/images/projects/knight-only-title.jpg"
 thumbnail: "/images/projects/knight-only-title.jpg"
 cover: "/images/projects/knight-only-title.jpg"
@@ -33,12 +33,12 @@ role: "4인 팀 · 프로그래머"
 technologies: [Unity, "C#", Input System]
 code: "https://github.com/jinu217/KO/tree/develop"
 demo: ""
-excerpt: "졸업작품으로 만드는 2D 액션 로그라이크입니다. 플레이어 전투와 적 AI, 보스의 초기 패턴을 구현하고 씬 전환과 저장·복구를 맡았습니다."
+excerpt: "졸업작품으로 만든 2D 액션 로그라이크입니다. 플레이어 전투와 적 AI, 보스의 초기 패턴을 구현하고 씬 전환과 저장·복구를 맡았습니다."
 featured_summary: "플레이어의 이동과 전투, 장비 교체를 맡았습니다. 여러 적을 한 번에 공격할 때도 같은 적에게는 피해를 한 번만 주도록 했습니다."
 resume_line: "Unity·C# / 플레이어 전투와 장비, 적 AI와 보스 패턴, 씬 전환과 저장·복구"
 ---
 
-프로그래머 3명과 디자이너 1명이 2025년 12월에 기획을 시작해 2026년 4월부터 개발하고 있습니다. 저는 플레이어가 적과 싸우고 장비를 바꾼 뒤 다음 스테이지로 넘어가는 과정을 맡았습니다.
+프로그래머 3명과 디자이너 1명이 2025년 12월에 기획을 시작했습니다. 2026년 4월부터 개발해 11월 19일에 프로젝트를 마무리했습니다. 저는 플레이어가 적과 싸우고 장비를 바꾼 뒤 다음 스테이지로 넘어가는 과정을 맡았습니다.
 
 ## 한 번의 공격으로 여러 적을 맞힐 때
 {: #combat-hit }
