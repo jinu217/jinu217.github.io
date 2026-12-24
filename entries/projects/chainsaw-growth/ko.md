@@ -81,7 +81,7 @@ Unity에서 C#의 `Haptics.Generate`를 WebGL 템플릿의 JavaScript 함수에 
 ## 게임이 멈춰도 계속돼야 하는 처리
 
 - 게임 오버 화면에 일시 정지 패널이 겹쳐 보였습니다. 게임 오버 이벤트가 발생하면 패널을 닫고 일시 정지 버튼을 비활성화하도록 했습니다. [패널 정리](https://github.com/jinu217/app-in-toss/blob/a3d87c265a15a5eb05589dff38aa6c2805942372/private/unity-project/Assets/Scripts/Manager/GameOverManager.cs#L69-L73)
-- 게임을 일시 정지하면 쓰러진 나무의 회수 타이머도 멈췄습니다. `WaitForSecondsRealtime`으로 실제 경과 시간을 재서 일시 정지 중에도 나무를 오브젝트 풀에 반환하도록 했습니다. 나무를 재사용할 때 상태를 초기화하는 방식은 팀원과 함께 설계했습니다. [나무 회수](https://github.com/jinu217/app-in-toss/blob/67624fc3736cfab5af6034096795ef00b6809bc6/private/unity-project/Assets/Scripts/In-game/Tree.cs#L141-L147)
+- 게임을 일시 정지하면 타이머도 멈춰 쓰러진 나무가 화면에 남았습니다. `WaitForSecondsRealtime`으로 지정한 시간만큼 기다린 뒤 `SetActive(false)`로 나무를 비활성화했습니다. 나무를 재사용할 때 상태를 초기화하는 방식은 팀원과 함께 설계했습니다. [나무 비활성화](https://github.com/jinu217/app-in-toss/blob/67624fc3736cfab5af6034096795ef00b6809bc6/private/unity-project/Assets/Scripts/In-game/Tree.cs#L141-L147)
 
 ## 전기톱 강화와 보스 전용 구간
 {: #boss-area }
