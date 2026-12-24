@@ -55,7 +55,9 @@ Unity에서 점프 키를 누른 뒤 캐릭터가 발판을 딛고 뛰어오르�
 
 점프하는 순간 두 타이머를 초기화하고 점프 횟수를 올립니다. 사다리나 로프를 탈 때는 횟수도 함께 초기화합니다. 키를 일찍 떼면 상승 속도를 줄여 낮게 뛸 수 있도록 가변 점프를 적용했습니다.
 
-카메라는 중심이 월드 밖으로 벗어나지 않게 제한했습니다. 플레이어를 부드럽게 따라가도록 `1 - exp(-속도 × 경과 시간)`을 보간 계수로 썼습니다.
+카메라는 중심이 월드 밖으로 벗어나지 않게 제한했습니다. 플레이어를 부드럽게 따라가도록 보간 계수를 이렇게 계산했습니다.
+
+**1 − exp(−속도 × 경과 시간)**
 
 [점프 처리](https://github.com/jinu217/MapleLikeClient/blob/8d23f2d7833fab796f05cebd5a2d8ca4b8c8f66d/MapleLikeClient/Player.cpp) · [등반 상태 전환](https://github.com/jinu217/MapleLikeClient/blob/8d23f2d7833fab796f05cebd5a2d8ca4b8c8f66d/MapleLikeClient/Player.cpp#L278-L313) · [카메라 추적과 경계](https://github.com/jinu217/MapleLikeClient/blob/8d23f2d7833fab796f05cebd5a2d8ca4b8c8f66d/MapleLikeClient/CameraController.cpp)
 

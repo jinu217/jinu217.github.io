@@ -57,7 +57,11 @@ resume_line: "토스 미니게임 출시·운영 / 전기톱 조작, 과열과 �
 - **발열** — 출시 빌드에서는 버튼을 누른 시간이 0.2초 이하면 기본 발열량에 10을 곱한 뒤 1을 더합니다.
 - **냉각** — 손을 뗀 뒤 0.2초 동안은 열이 식지 않습니다. 그다음부터는 짧게 눌렀을 때 초당 6, 길게 눌렀을 때 초당 11씩 열이 줄어듭니다.
 
-강화 전 전기톱이 완전히 식었을 때 버튼을 **0.1초** 누르면 냉각이 시작되기 전까지 `3.1 × 0.1 × 10 + 1 = 4.1`만큼 열이 쌓입니다. 10월 28일 버전과 출시 빌드에서 쌓이는 열은 모두 4.1이었습니다. 과열 한계가 20에서 10으로 낮아져 한 번에 채우는 비율은 **20.5%에서 41%**로 올랐습니다.
+강화 전 전기톱이 완전히 식었을 때 버튼을 **0.1초** 누르면 냉각이 시작되기 전까지 열이 이만큼 쌓입니다.
+
+**3.1 × 0.1 × 10 + 1 = 4.1**
+
+10월 28일 버전과 출시 빌드에서 쌓이는 열은 모두 4.1이었습니다. 과열 한계가 20에서 10으로 낮아져 한 번에 채우는 비율은 **20.5%에서 41%**로 올랐습니다.
 
 [수정 전 발열과 냉각](https://github.com/jinu217/app-in-toss/blob/e9e548631bf497d7ac0322c829653008f28af6d9/private/unity-project/Assets/Scripts/ChainSaw_Move.cs#L234-L250) · [10월 28일 조정](https://github.com/jinu217/app-in-toss/commit/363a09da1b28d8dfa3b1567ec63d3dd03fc7825a) · [출시 빌드의 씬 설정](https://github.com/jinu217/app-in-toss/blob/092fb8a831b4d0c242e8dbab3c3706f015f1b316/private/unity-project/Assets/Scenes/Game.unity#L4355-L4365) · [발열 보정과 냉각 코드](https://github.com/jinu217/app-in-toss/blob/092fb8a831b4d0c242e8dbab3c3706f015f1b316/private/unity-project/Assets/Scripts/ChainSaw_Move.cs#L282-L315)
 
