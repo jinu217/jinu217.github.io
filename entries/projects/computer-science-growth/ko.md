@@ -20,7 +20,7 @@ cover_alt: "컴공과 키우기의 타이틀과 게임 시작 전 이야기를 �
 thumbnail_alt: "컴공과 키우기 타이틀과 도입부"
 label: "담당 구현"
 role: "7인 팀 · PM 겸 프로그래머"
-technologies: [Unity, "C#", Android, ScriptableObject]
+technologies: [Unity, "C#", Android]
 code: "https://github.com/jinu217/MiniGame_2025_2/tree/dev"
 demo: ""
 excerpt: "학교 축제에서 시연한 Android 탄막 게임입니다. 팀 일정을 조율하고 2~5스테이지 보스의 발사 패턴을 구현했습니다."

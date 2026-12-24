@@ -33,7 +33,7 @@ cover_alt: "Knight Only 타이틀 화면"
 thumbnail_alt: "Knight Only 타이틀 화면"
 label: "역할"
 role: "4인 팀 · 프로그래머"
-technologies: [Unity, "C#", Input System]
+technologies: [Unity, "C#", Windows, Mac]
 code: "https://github.com/jinu217/KO/tree/develop"
 demo: ""
 excerpt: "졸업작품으로 만든 2D 액션 로그라이크입니다. 플레이어 전투와 일반 적 AI, 보스 10종의 초기 동작을 구현하고 씬 전환과 저장·복구를 맡았습니다."

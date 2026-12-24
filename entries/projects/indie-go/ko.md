@@ -33,12 +33,12 @@ cover_alt: "윷 아레나 타이틀과 플레이 모드 선택"
 thumbnail_alt: "윷 아레나 타이틀과 플레이 모드 선택"
 label: "역할"
 role: "8인 팀 · PM 겸 프로그래머"
-technologies: [Unity, "C#", Input System]
+technologies: [Unity, "C#", Windows]
 code: "https://github.com/jinu217/HK-INDIE-GO/tree/53f5cb878dd81836ab995218db8935498967a208"
 demo: ""
 excerpt: "온라인과 로컬에서 즐기는 윷놀이 게임입니다. PM 겸 프로그래머로 개발자 네 명의 작업을 조율하고, 로비와 경기 화면이 공유할 데이터 구조와 윷 던지기 연출을 설계했습니다."
 featured_summary: "‘개’가 나오면 평평한 면이 두 개 보여야 합니다. 윷 던지기 결과를 먼저 정한 뒤 그에 맞춰 윷 네 개의 궤적과 착지 자세를 계산했습니다."
-resume_line: "온라인·로컬 윷놀이 / 개발자 4명의 작업 조율, 공통 데이터 설계, 윷 착지 연출과 팀전 입력"
+resume_line: "Unity·C# / 온라인·로컬 윷놀이 / 개발자 4명의 작업 조율, 공통 데이터 설계, 윷 착지 연출과 팀전 입력"
 ---
 
 윷 아레나(Indie Go)는 기획자 2명, 개발자 4명, 디자이너 2명이 함께 만드는 게임입니다. 창업 캠프에서 팀원들과 플레이 가능한 버전을 시연했습니다.

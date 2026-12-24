@@ -34,7 +34,7 @@ cover_alt: "동물 모방 모드에서 기린 무리를 관찰하는 사냥꾼"
 thumbnail_alt: "동물 모방 모드에서 기린 무리를 관찰하는 사냥꾼"
 label: "역할"
 role: "비공개 팀 프로젝트 · 프로그래머"
-technologies: [Unity 6, "C#", URP, UI Toolkit]
+technologies: [Unity, "C#", Windows]
 code: ""
 demo: ""
 excerpt: "2~8명이 함께하는 온라인 파티 게임입니다. 동물 AI와 기린 맵, 토너먼트와 미션을 맡았습니다. UI와 물리, 렌더링 코드를 수정하고 성능 변화를 측정했습니다."
