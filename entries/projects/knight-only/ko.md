@@ -1,8 +1,9 @@
 ---
 title: "Knight Only"
 type: project
-order: 1
+order: 3
 featured: true
+featured_order: 1
 featured_type: "2D 액션 로그라이크"
 case_id: combat-hit
 case_label: "일반 공격의 피해 판정"

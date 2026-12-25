@@ -1,8 +1,9 @@
 ---
 title: "Project Alpha"
 type: project
-order: 2
+order: 1
 featured: true
+featured_order: 2
 featured_type: "온라인 파티 게임"
 case_id: mission-ui
 case_label: "첫 미션 UI 최적화"

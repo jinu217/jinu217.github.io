@@ -1,8 +1,9 @@
 ---
 title: "전기톱 키우기"
 type: project
-order: 3
+order: 4
 featured: true
+featured_order: 3
 featured_type: "토스 미니게임 · 출시 및 운영"
 case_id: heat
 case_label: "연타와 과열 보정"

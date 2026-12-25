@@ -6,7 +6,9 @@
 
 - 이름, GitHub 주소, 사이트 주소: `_config.yml`
 - 첫 화면의 이력서 요약과 기술 목록: `_includes/page-home.html`
-- 프로젝트별 상세 내용과 코드 링크: `entries/projects/<프로젝트>/ko.md`. `order`로 모든 목록을 정렬하고 `featured: true`인 프로젝트를 첫 화면에 표시합니다. `case_id`는 상세 본문의 대표 사례 제목 ID와 일치해야 합니다.
+- 프로젝트별 상세 내용과 코드 링크는 `entries/projects/<프로젝트>/ko.md`에서 관리합니다.
+  - 메인의 담당 업무와 전체 프로젝트 목록은 `order`가 작은 순으로 표시합니다. 진행 중인 프로젝트는 시작 월이 최근인 순으로 먼저 두고, 완료된 프로젝트는 종료 월이 최근인 순으로 번호를 매깁니다. 종료 월이 같으면 기존 순서를 유지합니다.
+  - 대표 프로젝트는 `featured: true`인 항목만 `featured_order` 순으로 표시합니다. `case_id`는 상세 본문의 대표 사례 제목 ID와 일치해야 합니다.
 - 소개 페이지와 메뉴 문구: `_data/locales/ko.yml`
 - 디자인: `css/jinwoo.css`
 - 플레이 화면 이미지: `images/projects/`

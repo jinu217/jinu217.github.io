@@ -12,4 +12,4 @@ This is the only folder you need for projects and articles.
 - Give each non-default language its own permalink (e.g. `/it/entries/<slug>/`). Reusing the English one makes Jekyll silently overwrite one language's page with the other at build time.
 - Fill in the fields between `---` and write the full content below them.
 
-The `date` field controls the order everywhere, including the mixed home feed.
+Set `order` for the home project history and the full project list. List ongoing projects first by latest start month, then completed projects by latest end month. Keep the existing order for ties. Set `featured: true` and `featured_order` separately for the featured cards.

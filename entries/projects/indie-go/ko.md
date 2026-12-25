@@ -1,8 +1,9 @@
 ---
 title: "윷 아레나"
 type: project
-order: 4
+order: 2
 featured: true
+featured_order: 4
 featured_type: "온라인·로컬 윷놀이"
 case_id: yut-landing
 case_label: "윷의 결과와 착지 면"

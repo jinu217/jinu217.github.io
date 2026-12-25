@@ -1,5 +1,5 @@
 {% assign projects = site.pages | where: 'type', 'project' | where: 'lang', 'ko' | sort: 'order' %}
-{% assign featured = projects | where: 'featured', true %}
+{% assign featured = projects | where: 'featured', true | sort: 'featured_order' %}
 {% assign pdf = site.author.cv | relative_url %}
 <section class="resume-hero" aria-labelledby="intro-title">
   <div>
