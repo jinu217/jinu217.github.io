@@ -65,7 +65,7 @@ Unity에서 점프 키를 누른 뒤 캐릭터가 발판을 딛고 뛰어오르�
 
 점프하는 순간 두 타이머를 초기화하고 점프 횟수를 올립니다. 사다리나 로프를 탈 때는 횟수도 함께 초기화합니다. 가변 점프를 적용해 점프 키를 일찍 떼면 상승 속도가 줄어 캐릭터가 더 낮게 뜁니다.
 
-[공중 점프와 코요테 타임](https://github.com/jinu217/MapleLikeClient/blob/8d23f2d7833fab796f05cebd5a2d8ca4b8c8f66d/MapleLikeClient/Player.cpp#L378-L411) · [착지 직후 점프](https://github.com/jinu217/MapleLikeClient/blob/8d23f2d7833fab796f05cebd5a2d8ca4b8c8f66d/MapleLikeClient/Player.cpp#L70-L76) · [점프 횟수와 시간 설정](https://github.com/jinu217/MapleLikeClient/blob/8d23f2d7833fab796f05cebd5a2d8ca4b8c8f66d/MapleLikeClient/Player.h#L91-L106) · [등반 상태 전환](https://github.com/jinu217/MapleLikeClient/blob/8d23f2d7833fab796f05cebd5a2d8ca4b8c8f66d/MapleLikeClient/Player.cpp#L278-L313)
+[공중 점프와 코요테 타임](https://github.com/jinu217/MapleLikeClient/blob/8d23f2d7833fab796f05cebd5a2d8ca4b8c8f66d/MapleLikeClient/Player.cpp#L378-L411) · [착지 직후 점프](https://github.com/jinu217/MapleLikeClient/blob/8d23f2d7833fab796f05cebd5a2d8ca4b8c8f66d/MapleLikeClient/Player.cpp#L70-L76) · [점프 횟수와 시간 설정](https://github.com/jinu217/MapleLikeClient/blob/8d23f2d7833fab796f05cebd5a2d8ca4b8c8f66d/MapleLikeClient/Player.h#L91-L106) · [등반 상태 전환](https://github.com/jinu217/MapleLikeClient/blob/8d23f2d7833fab796f05cebd5a2d8ca4b8c8f66d/MapleLikeClient/Player.cpp#L278-L351)
 
 <div class="case-back"><a href="#case-index">사례 목차로 ↑</a></div>
 
