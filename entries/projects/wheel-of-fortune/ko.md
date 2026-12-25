@@ -57,7 +57,7 @@ appendix_end: 47
 
 기존 에셋을 다시 저장하지 않아도 되도록 일반 몬스터의 `None`은 4로 유지하고, 새 스킬에는 5부터 7까지 배정했습니다. 보스의 행동 번호는 `switch`로 변환합니다. 예를 들어 보스의 `Skill3`은 번호가 4이지만 일반 행동으로 바꾸면 5가 됩니다. 네 번째 칸이 비어 있던 일반 몬스터는 예전처럼 앞의 세 행동만 반복합니다.
 
-[기존 몬스터 데이터](https://github.com/jinu217/Wheel-of-Fortune/blob/a889d301dbe54c3bf7428129a1f6205f098906f3/Assets/Data/Monsters/Monster1.asset#L28-L32) · [행동 데이터 정의](https://github.com/jinu217/Wheel-of-Fortune/blob/b05a9b3eefef31c69257533a6feb62cb88500aae/Assets/Scripts/Data/MonsterData.cs#L13-L30) · [빈 행동 칸 처리](https://github.com/jinu217/Wheel-of-Fortune/blob/b05a9b3eefef31c69257533a6feb62cb88500aae/Assets/Scripts/Data/MonsterData.cs#L74-L103) · [행동 번호](https://github.com/jinu217/Wheel-of-Fortune/blob/b05a9b3eefef31c69257533a6feb62cb88500aae/Assets/Scripts/Battle/MonsterController.cs#L4-L14) · [보스 행동 변환](https://github.com/jinu217/Wheel-of-Fortune/blob/b05a9b3eefef31c69257533a6feb62cb88500aae/Assets/Scripts/Battle/MonsterController.cs#L329-L341)
+[기존 몬스터 데이터](https://github.com/jinu217/Wheel-of-Fortune/blob/a889d301dbe54c3bf7428129a1f6205f098906f3/Assets/Data/Monsters/Monster1.asset#L28-L32) · [행동 데이터 정의](https://github.com/jinu217/Wheel-of-Fortune/blob/b05a9b3eefef31c69257533a6feb62cb88500aae/Assets/Scripts/Data/MonsterData.cs#L67-L77) · [빈 행동 칸 처리](https://github.com/jinu217/Wheel-of-Fortune/blob/b05a9b3eefef31c69257533a6feb62cb88500aae/Assets/Scripts/Data/MonsterData.cs#L74-L103) · [행동 번호](https://github.com/jinu217/Wheel-of-Fortune/blob/b05a9b3eefef31c69257533a6feb62cb88500aae/Assets/Scripts/Battle/MonsterController.cs#L4-L14) · [보스 행동 변환](https://github.com/jinu217/Wheel-of-Fortune/blob/b05a9b3eefef31c69257533a6feb62cb88500aae/Assets/Scripts/Battle/MonsterController.cs#L329-L341)
 
 ## 다음 게임잼에서 바꾸고 싶은 점
 

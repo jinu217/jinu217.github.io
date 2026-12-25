@@ -18,7 +18,7 @@ case_sections:
   - { id: team-mode, label: "공통 데이터" }
   - { id: yut-landing, label: "윷 착지" }
   - { id: gamepad, label: "패드 입력" }
-  - { id: input-tests, label: "자동 테스트" }
+  - { id: input-tests, label: "자동 검사" }
 permalink: /projects/indie-go/
 date: 2026-04-01
 last_modified_at: 2026-12-25

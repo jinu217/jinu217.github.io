@@ -51,7 +51,7 @@ pdf_end: 28
 
 4·5스테이지 보스는 부채꼴 사격을 두 번 연달아 씁니다. 다섯 발을 <span class="nowrap">25°로</span> 펼치므로 탄 사이 간격은 <span class="nowrap">6.25°입니다</span>. 5스테이지에서는 작아지는 탄과 커지는 탄을 네 발씩 번갈아 쏘다가 다음 구간에서 부채꼴 사격에도 같은 크기 변화를 적용합니다.
 
-[페이즈 설정](https://github.com/jinu217/MiniGame_2025_2/blob/c27a1250ea92c0ba11b0a28b70a47c4098bfa146/Assets/Scripts/BossConfig.cs#L16-L30) · [3스테이지 연사](https://github.com/jinu217/MiniGame_2025_2/blob/c27a1250ea92c0ba11b0a28b70a47c4098bfa146/Assets/Scripts/Boss/Boss_Stage3.cs#L29-L60) · [4스테이지 프리팹](https://github.com/jinu217/MiniGame_2025_2/blob/c27a1250ea92c0ba11b0a28b70a47c4098bfa146/Assets/Prefabs/BossPrefabs/Boss4_test.prefab#L117-L120) · [5스테이지 프리팹](https://github.com/jinu217/MiniGame_2025_2/blob/c27a1250ea92c0ba11b0a28b70a47c4098bfa146/Assets/Prefabs/BossPrefabs/Boss5_test.prefab#L111-L129) · [5스테이지 패턴](https://github.com/jinu217/MiniGame_2025_2/blob/c27a1250ea92c0ba11b0a28b70a47c4098bfa146/Assets/Scripts/Boss/Boss_Stage5.cs#L124-L224)
+[페이즈 설정](https://github.com/jinu217/MiniGame_2025_2/blob/c27a1250ea92c0ba11b0a28b70a47c4098bfa146/Assets/Scripts/BossConfig.cs#L16-L30) · [3스테이지 연사](https://github.com/jinu217/MiniGame_2025_2/blob/c27a1250ea92c0ba11b0a28b70a47c4098bfa146/Assets/Scripts/Boss/Boss_Stage3.cs#L34-L62) · [4스테이지 프리팹](https://github.com/jinu217/MiniGame_2025_2/blob/c27a1250ea92c0ba11b0a28b70a47c4098bfa146/Assets/Prefabs/BossPrefabs/Boss4_test.prefab#L117-L120) · [5스테이지 프리팹](https://github.com/jinu217/MiniGame_2025_2/blob/c27a1250ea92c0ba11b0a28b70a47c4098bfa146/Assets/Prefabs/BossPrefabs/Boss5_test.prefab#L111-L129) · [5스테이지 패턴](https://github.com/jinu217/MiniGame_2025_2/blob/c27a1250ea92c0ba11b0a28b70a47c4098bfa146/Assets/Scripts/Boss/Boss_Stage5.cs#L124-L224)
 
 ## 학교 축제 시연 이후의 조정
 
